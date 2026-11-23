@@ -2,7 +2,14 @@ import React, { ReactNode } from "react";
 
 import Provider from "@components/common/Provider";
 import ToastPopup from "@components/common/ToastPopup";
-import { DESCRIPTION, FAVICON, OG_IMAGE, SITE_URL, TITLE } from "@constants/metadata";
+import {
+  DESCRIPTION,
+  FAVICON,
+  OG_IMAGE,
+  SITE_URL,
+  TITLE,
+  TITLE_TEMPLATE,
+} from "@constants/metadata";
 
 import type { Metadata, Viewport } from "next";
 
@@ -12,12 +19,24 @@ import "@styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
+  title: { default: TITLE, template: TITLE_TEMPLATE },
   description: DESCRIPTION,
+  applicationName: TITLE,
+  // 페이지마다 자기 주소가 대표 주소가 됩니다("./"는 현재 경로 기준)
+  alternates: { canonical: "./" },
   openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: TITLE,
     title: TITLE,
     description: DESCRIPTION,
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${TITLE} 화면 미리보기` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
   icons: {
     icon: FAVICON,
