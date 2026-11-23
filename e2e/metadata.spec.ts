@@ -48,3 +48,39 @@ test("아이콘과 공유 미리보기 링크가 실제 그림을 가리킨다",
     }
   }
 });
+
+/*
+ * 검색엔진 안내 검사 (실제 프로덕션 빌드)
+ * - robots.txt: 공개 화면은 허용, 업무 화면·API는 막고 sitemap 주소를 알림
+ * - sitemap.xml: 공개 화면(로그인)만 담고 업무 화면은 없음
+ * - 홈: 고유한 제목·서비스 설명·대표 주소
+ */
+test("robots.txt와 sitemap.xml이 공개 화면만 안내한다", async ({ request }) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok(), "robots.txt 응답").toBe(true);
+  const robotsText = await robots.text();
+  expect(robotsText).toContain("Allow: /");
+  for (const path of ["/financial", "/admin", "/lawyer", "/api/"]) {
+    expect(robotsText, path).toContain(`Disallow: ${path}`);
+  }
+  expect(robotsText).toMatch(/Sitemap: https:\/\/\S+\/sitemap\.xml/);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok(), "sitemap.xml 응답").toBe(true);
+  const xml = await sitemap.text();
+  expect(xml).toContain("<loc>https://ers-ryushin01.vercel.app/</loc>");
+  expect(xml).not.toMatch(/\/(financial|admin|lawyer)/);
+});
+
+test("홈과 업무 화면의 제목·설명·색인 설정", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("로그인 - 전자등기 관리 시스템");
+  const description = await page.locator('meta[name="description"]').getAttribute("content");
+  expect(description).toContain("의뢰");
+  expect(description).not.toBe("홈 페이지");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://ers-ryushin01.vercel.app",
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+});
