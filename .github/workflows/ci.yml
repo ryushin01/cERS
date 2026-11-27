@@ -117,17 +117,9 @@ jobs:
       # Dockerfile이 .env.production을 복사하므로 빈 파일을 만듦 (데모 모드는 환경 변수 없이 동작)
       - run: touch .env.production
 
-      # 레이어 캐시를 GitHub Actions 캐시에 저장해 바뀌지 않은 단계(의존성 설치 등)를 건너뜀
-      - uses: docker/setup-buildx-action@v4
+      # buildx + GitHub Actions 레이어 캐시는 캐시 내보내기·이미지 적재 시간이 더 들어(105초 → 180~210초) 쓰지 않음
       - name: Build image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: docker/production/Dockerfile
-          tags: ers:ci
-          load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+        run: docker build -f docker/production/Dockerfile -t ers:ci .
 
       - name: Run container and check response
         run: |
