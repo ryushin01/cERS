@@ -16,7 +16,7 @@
 
 ## 3. 설치·개발 명령
 
-- Node.js 22(`.nvmrc`), pnpm 9(`packageManager`, `corepack enable pnpm`)
+- Node.js 22(`.nvmrc`), pnpm 12.21.0(`packageManager`·`engines.pnpm`으로 고정, `corepack enable pnpm`). pnpm 설정(overrides·`allowBuilds`)은 `pnpm-workspace.yaml`에 둡니다(pnpm 11부터 `package.json`의 `pnpm` 필드를 읽지 않음)
 - `pnpm install` → `pnpm dev`(https://localhost:4000, `--experimental-https` 자체 서명 인증서) / `pnpm storybook`(:6006)
 - 환경 변수(이름만): `NEXT_PUBLIC_DEMO_MODE`(`false`이면 실제 API, 미지정 시 데모), `NEXT_PUBLIC_APP_URI`, `NEXT_PUBLIC_ADMIN_URI`, `NEXT_PUBLIC_API_URI`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_STORYBOOK_URL`. 실제 모드 값은 `.env.local` 또는 `.env.development`·`.env.production`(Docker)에 두며 커밋하지 않습니다.
 - Docker: `docker/development`, `docker/production`의 Dockerfile(`docs/ci-docker.md`)

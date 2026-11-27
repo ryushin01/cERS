@@ -1,0 +1,20 @@
+# pnpm 설정. pnpm 11부터 package.json의 "pnpm" 필드를 읽지 않아 이 파일로 옮겼습니다.
+
+# 취약점이 있는 하위 의존성 버전 고정(이전 package.json "pnpm.overrides")
+overrides:
+  "next>postcss": "^8.5.18"
+  "@babel/runtime": "^7.26.10"
+  "@humanfs/node@0": "^0.16.8"
+  "brace-expansion@1": "^1.1.21"
+  "flatted@3": "^3.4.4"
+  "glob@10": "^10.5.0"
+  "minimatch@3": "^3.1.5"
+  "minimatch@>=7 <11.0.1": "^11.0.1"
+  "picomatch@2": "^2.3.2"
+  "postcss-selector-parser@6": "^6.1.5"
+  "source-map-js@1": "^1.2.2"
+  "yaml@2": "^2.8.3"
+
+# 설치 스크립트를 실행해도 되는 의존성(pnpm 10부터 기본 차단)
+allowBuilds:
+  esbuild: true

@@ -4,7 +4,7 @@
 
 - Node.js v22 (LTS) — 저장소의 `.nvmrc`에 지정되어 있습니다.
 - nvm v0.40.1 이상
-- pnpm v9 이상
+- pnpm 12.21.0 (`package.json`의 `packageManager`로 고정, corepack이 이 버전을 씁니다)
 
 ## 설치 및 실행
 
