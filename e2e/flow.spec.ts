@@ -31,14 +31,23 @@ async function switchUser(page: Page, from: UserType, to: UserType) {
 const row = (page: Page, rqstNo: string) => page.locator("tr", { hasText: rqstNo });
 
 /** 다음 달력에서 선택 가능한 날짜를 고릅니다. */
+/**
+ * 달력에서 고를 수 있는 날 중 (nth + 1)번째 날을 고릅니다.
+ * 최소일이 내일인 달력은 월말(예: 27일 이후)에 이번 달에 고를 날이 nth개 이하로 남으므로,
+ * 그때는 다음 달로 넘겨서 고릅니다(실행 날짜와 무관하게 같은 결과).
+ */
 async function pickDate(page: Page, selector: string, nth = 3) {
   await page.locator(selector).click();
-  await page
-    .locator(
-      ".react-datepicker__day:not(.react-datepicker__day--disabled):not(.react-datepicker__day--outside-month)",
-    )
-    .nth(nth)
-    .click();
+  const days = page.locator(
+    ".react-datepicker__day:not(.react-datepicker__day--disabled):not(.react-datepicker__day--outside-month)",
+  );
+  await expect(days.first()).toBeVisible();
+  if ((await days.count()) <= nth) {
+    await page.getByRole("button", { name: "Next Month" }).click();
+    // 다음 달 달력으로 바뀌어 고를 날이 nth개보다 많아진 뒤 고릅니다.
+    await expect(async () => expect(await days.count()).toBeGreaterThan(nth)).toPass();
+  }
+  await days.nth(nth).click();
 }
 
 /** 외부 주소 검색(다음 우편번호)을 대신해, 주소를 바로 고르는 버튼을 띄웁니다. */
