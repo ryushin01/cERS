@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -91,6 +91,47 @@ describe("Modal 접근성", () => {
     await userEvent.click(screen.getByRole("button", { name: "모달 팝업 닫기" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
+  });
+
+  // 재발 방지: 이전에는 정리(잠금 해제·초점 복귀)를 useEffect에서 해, 모달이 화면에서 사라진 뒤에도
+  // 잠시 배경이 inert·스크롤 잠금인 채 초점이 body에 있었습니다(부하가 높으면 그 틈에 조작·검사가 실패).
+  it("모달이 닫혀 화면에서 사라지는 그 순간 배경 잠금이 풀리고 연 버튼에 초점이 있다", async () => {
+    /* 모달이 닫힌 화면이 처음 그려질 때(같은 커밋) 사용자가 보게 되는 상태를 기록 */
+    const seen: { inert: boolean; overflow: string; focused: string }[] = [];
+    function ClosedNotice() {
+      useLayoutEffect(() => {
+        seen.push({
+          inert: document.getElementById("app")!.hasAttribute("inert"),
+          overflow: document.body.style.overflow,
+          focused: document.activeElement?.textContent ?? "",
+        });
+      }, []);
+      return <p>닫힘</p>;
+    }
+    function ProbePage() {
+      const [isOpen, setIsOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setIsOpen(true)}>
+            팝업 열기
+          </button>
+          {isOpen ? (
+            <Modal title="등기자료" onClose={() => setIsOpen(false)}>
+              내용
+            </Modal>
+          ) : (
+            <ClosedNotice />
+          )}
+        </>
+      );
+    }
+
+    renderInApp(<ProbePage />);
+    await userEvent.click(screen.getByRole("button", { name: "팝업 열기" }));
+    seen.length = 0;
+
+    await userEvent.click(screen.getByRole("button", { name: "모달 팝업 닫기" }));
+    expect(seen).toEqual([{ inert: false, overflow: "", focused: "팝업 열기" }]);
   });
 
   // 재발 방지: 이전에는 모달마다 Esc를 받아서 겹친 모달이 한꺼번에 닫히고, 위 모달을 닫으면 스크롤 잠금이 풀렸습니다.
