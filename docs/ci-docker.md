@@ -19,7 +19,7 @@
 | 커버리지(로직 계층: hooks·utils·services·stores·middleware) | 줄·구문·함수·분기 80% | `vitest.config.mts` |
 | 커버리지(전체) | 도입 시점 기준선: 줄 77%, 구문 77%, 함수 70%, 분기 61% | `vitest.config.mts` |
 | 번들 크기(brotli) | 앱 JS 전체 560 kB(측정 516 kB), CSS 전체 32 kB(측정 29 kB) | `.size-limit.json` |
-| Lighthouse(로그인 화면, 데스크톱) | LH_BUDGETS | `lighthouserc.json` |
+| Lighthouse(로그인 화면, 데스크톱) | 성능 90점, 접근성·권장사항·SEO 95점 이상(도입 시 CI 측정 모두 100점, 3회 실행) | `lighthouserc.json` |
 | 시각 회귀 | 기준 이미지와 픽셀 비교(PC 1440×900, 모바일 390×844, 7개 화면) | `e2e/visual.spec.ts`, `e2e/__screenshots__/` |
 
 기준 이미지는 OS마다 글꼴 렌더링이 달라 Playwright 공식 Docker 이미지(`mcr.microsoft.com/playwright:v<버전>-noble`) 안에서 만들고 비교합니다. 화면을 의도해서 바꿨다면 `pnpm build` → `pnpm test:visual:update`로 다시 만들고 바뀐 이미지를 확인해 커밋합니다. CI에서는 기준 이미지가 없으면 만들지 않고 실패합니다.
