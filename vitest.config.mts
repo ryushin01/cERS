@@ -9,7 +9,8 @@ export default defineConfig({
     // pnpm test:coverage. 실행 코드만 측정합니다. (스토리·테스트·타입·목업 제외)
     coverage: {
       provider: "v8",
-      reporter: ["text-summary", "html"],
+      // json-summary는 CI 실행 요약 표(scripts/coverage-summary.mjs)에 씁니다.
+      reporter: ["text-summary", "html", "json-summary"],
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "src/**/*.stories.tsx",
@@ -19,6 +20,24 @@ export default defineConfig({
         "src/types/**",
         "src/mocks/**",
       ],
+      /*
+       * 기준(pnpm test:coverage가 밑돌면 실패)
+       * - 로직 계층(hooks·utils·services·stores·middleware): 80%
+       * - 전체: 도입 시점(v2.8.4) 측정값을 기준선으로 둡니다. 올릴 수는 있어도 내리지 않습니다.
+       */
+      thresholds: {
+        statements: 77,
+        branches: 61,
+        functions: 70,
+        lines: 77,
+        "src/{hooks,utils,services,stores}/**": {
+          statements: 80,
+          branches: 80,
+          functions: 80,
+          lines: 80,
+        },
+        "src/middleware.ts": { statements: 80, branches: 80, functions: 80, lines: 80 },
+      },
     },
     projects: [
       /*

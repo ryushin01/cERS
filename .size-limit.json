@@ -1,0 +1,12 @@
+[
+  {
+    "name": "앱 JS 전체 (.next/static/chunks, brotli)",
+    "path": ".next/static/chunks/**/*.js",
+    "limit": "560 kB"
+  },
+  {
+    "name": "앱 CSS 전체 (.next/static/css, brotli)",
+    "path": ".next/static/css/**/*.css",
+    "limit": "32 kB"
+  }
+]

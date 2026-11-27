@@ -11,45 +11,105 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 문서(*.md, docs/)만 바뀐 PR은 검사를 건너뜀. 건너뛴 작업은 필수 검사에서 통과로 처리됩니다.
+  changes:
+    name: Changed files
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # PR의 병합 커밋과 그 첫 부모(대상 브랜치)만 받아 비교
+          fetch-depth: 2
+      - id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only HEAD^1 HEAD)
+          echo "$files"
+          if echo "$files" | grep -qvE '(\.md$|^docs/)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "문서만 바뀌어 검사를 건너뜁니다." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
+    # 이름은 main 보호 규칙의 필수 검사 이름이므로 바꾸지 않음
     name: Lint · Typecheck · Test · Storybook test · Build · E2E
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
+      # 시각 회귀용 Playwright Docker 이미지를 뒤에서 미리 받아 둠 (검사와 동시에 진행)
+      - name: Pull Playwright image (background)
+        run: |
+          version=$(jq -r '.devDependencies["@playwright/test"]' package.json)
+          echo "PLAYWRIGHT_VERSION=$version" >> "$GITHUB_ENV"
+          nohup docker pull -q "mcr.microsoft.com/playwright:v${version}-noble" > /tmp/playwright-pull.log 2>&1 &
+
       # pnpm 버전은 package.json의 packageManager를 따름
       - uses: pnpm/action-setup@v6.1.0
 
-      # Node 버전은 .nvmrc를 따름 (Docker 이미지와 같은 Node 22)
+      # Node 버전은 .nvmrc를 따름 (Docker 이미지와 같은 Node 22). pnpm 저장소 캐시
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm format:check
-      - run: pnpm typecheck
-      - run: pnpm test
-      # 모든 스토리를 실제 브라우저(Chromium)에서 렌더링하고 접근성 검사(axe)까지 실행
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:storybook
+
+      # Playwright 브라우저 캐시 (버전이 같으면 내려받지 않고 시스템 의존성만 설치)
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+
+      # Next.js·Storybook(Vite) 빌드 캐시. 소스가 바뀌어도 이전 캐시를 이어 받아 바뀐 부분만 다시 빌드
+      - name: Cache build
+        uses: actions/cache@v6
+        with:
+          path: |
+            .next/cache
+            node_modules/.cache
+          key: build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', '.storybook/**', '*.config.*') }}
+          restore-keys: |
+            build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      # 로컬과 같은 검사 한 번에: lint → format:check → typecheck → test:coverage → test:storybook
+      # → build → size → test:e2e → test:visual → lighthouse (빌드는 한 번만 하고 뒤 검사가 재사용)
       # 데모 모드(기본값)로 빌드하므로 API 주소 환경 변수는 필요 없음
-      - run: pnpm build
-      # 프로덕션 빌드를 실행해 화면 폭별 잘림·넘침, 실제 화면 접근성, Storybook 전환 흐름을 검사
-      - run: pnpm test:e2e
-      # 실패하면 스크린샷·기록을 내려받아 확인
+      - run: pnpm check
+
+      # 실패했을 때만 결과물을 짧게 보관
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: check-results
           path: |
             playwright-report/
             test-results/
-          retention-days: 7
+            coverage/
+            .lighthouseci/
+          retention-days: 3
 
   docker:
     name: Docker image (production)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -57,6 +117,7 @@ jobs:
       # Dockerfile이 .env.production을 복사하므로 빈 파일을 만듦 (데모 모드는 환경 변수 없이 동작)
       - run: touch .env.production
 
+      # buildx + GitHub Actions 레이어 캐시는 캐시 내보내기·이미지 적재 시간이 더 들어(105초 → 180~210초) 쓰지 않음
       - name: Build image
         run: docker build -f docker/production/Dockerfile -t ers:ci .
 
