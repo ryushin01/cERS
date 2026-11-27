@@ -1,6 +1,6 @@
 "use client";
 
-import { RefObject, useEffect, useRef } from "react";
+import { RefObject, useEffect, useLayoutEffect, useRef } from "react";
 
 /* 키보드로 포커스를 받을 수 있는 요소 */
 const FOCUSABLE_SELECTOR = [
@@ -50,7 +50,12 @@ export default function useDialog(dialogRef: RefObject<HTMLElement | null>, onCl
     onCloseRef.current = onClose;
   });
 
-  useEffect(() => {
+  /*
+   * 열기·닫기 처리는 useLayoutEffect로 화면 변경과 같은 커밋에서 실행합니다.
+   * useEffect면 대화상자가 DOM에서 사라진 뒤 정리가 늦게 돌아, 그 사이 배경이 inert·스크롤 잠금인 채
+   * 초점이 body에 머뭅니다(장비가 느리면 그 틈에 누른 키·클릭이 먹히지 않음).
+   */
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!portal || !dialog) return;
 
