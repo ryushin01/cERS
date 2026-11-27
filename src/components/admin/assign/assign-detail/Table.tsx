@@ -21,6 +21,7 @@ import {
   useSubmitLock,
 } from "@hooks";
 import { getUnqRgsrtNo, patchAccignmentForm } from "@services/assignDetail";
+import { getImageBlob } from "@services/file";
 import { authAtom, toastState } from "@stores";
 import { isAddressFormComplete } from "@utils/addressUtil";
 import { formatAmountInput, isValidAmount, parseAmount } from "@utils/amountUtil";
@@ -403,10 +404,8 @@ export default function Table({
       }
 
       try {
-        const res = await fetch(src);
-        if (!res.ok) throw new Error("Fetch 실패");
-
-        const blob = await res.blob();
+        // 2xx가 아니면 axios가 reject하므로 아래 catch에서 처리됩니다.
+        const { data: blob } = await getImageBlob(src);
         if (blob.size === 0) throw new Error("빈 이미지");
 
         return new File([blob], name, { type: blob.type });

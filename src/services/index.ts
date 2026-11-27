@@ -17,6 +17,13 @@ export const axiosBasicInstance = axios.create({
   withCredentials: true,
 });
 
+/**
+ * @name axiosAssetInstance
+ * @description 화면에 이미 있는 이미지 주소(data:·blob:·외부 주소)를 그대로 받는 인스턴스.
+ * baseURL·인증 인터셉터·데모 목업 어댑터를 붙이지 않아 외부 이미지 주소에 토큰이 실리지 않습니다.
+ */
+export const axiosAssetInstance = axios.create();
+
 // 데모 모드: 실제 서버 대신 목업 어댑터가 응답 (화면 코드는 동일하게 동작)
 if (isDemoMode) {
   axiosBasicInstance.defaults.adapter = mockAdapter;
