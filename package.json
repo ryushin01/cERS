@@ -1,6 +1,6 @@
 {
   "name": "cers",
-  "version": "2.8.2",
+  "version": "2.8.3",
   "private": true,
   "scripts": {
     "dev": "next dev -p 4000 --experimental-https",
@@ -79,28 +79,15 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.12"
   },
-  "packageManager": "pnpm@9.15.3+sha512.1f79bc245a66eb0b07c5d4d83131240774642caaa86ef7d0434ab47c0d16f66b04e21e0c086eb61e62c77efc4d7f7ec071afad3796af64892fae66509173893a",
+  "engines": {
+    "pnpm": "12.21.0"
+  },
+  "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0",
   "lint-staged": {
     "*.{ts,tsx,mts,js,mjs}": [
       "eslint --fix --max-warnings 0",
       "prettier --write"
     ],
     "*.{css,json,yml,yaml}": "prettier --write"
-  },
-  "pnpm": {
-    "overrides": {
-      "next>postcss": "^8.5.18",
-      "@babel/runtime": "^7.26.10",
-      "@humanfs/node@0": "^0.16.8",
-      "brace-expansion@1": "^1.1.21",
-      "flatted@3": "^3.4.4",
-      "glob@10": "^10.5.0",
-      "minimatch@3": "^3.1.5",
-      "minimatch@>=7 <11.0.1": "^11.0.1",
-      "picomatch@2": "^2.3.2",
-      "postcss-selector-parser@6": "^6.1.5",
-      "source-map-js@1": "^1.2.2",
-      "yaml@2": "^2.8.3"
-    }
   }
 }

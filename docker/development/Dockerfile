@@ -6,7 +6,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 WORKDIR /app
 
 # Copy only package files to leverage Docker cache
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN apk add --no-cache libc6-compat && \
     corepack enable && \
     pnpm install --frozen-lockfile --prod
@@ -16,7 +16,7 @@ FROM base AS builder
 WORKDIR /app
 
 # Copy package files again to ensure the latest versions are used
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable && \
     pnpm install --frozen-lockfile
 
