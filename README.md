@@ -1,7 +1,7 @@
 # cERS - 전자등기 관리 시스템
 
 [![CI](https://github.com/ryushin01/cERS/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/cERS/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-2.8.3-113662)
+![version](https://img.shields.io/badge/version-2.8.4-113662)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 금융기관·관리자용 부동산 전자등기 관리 웹 애플리케이션의 프론트엔드입니다. **cERS**는 **c**ore **E**lectronic **R**egistration **S**ystem의 줄임말입니다.
@@ -67,7 +67,7 @@
 | 프레임워크 | Next.js 15 (App Router), React 19, TypeScript |
 | 상태·데이터 | TanStack Query v5, jotai, axios, js-cookie |
 | 스타일·UI | Tailwind CSS 3, antd(파일 업로드), swiper, react-datepicker |
-| 품질 | ESLint(import 정렬), Prettier, husky + lint-staged, Vitest + React Testing Library, fast-check, Storybook 스토리 테스트(Vitest 브라우저 모드 + Playwright, axe 접근성 검사), E2E 테스트(Playwright) |
+| 품질 | ESLint(import 정렬), Prettier, husky + lint-staged, Vitest + React Testing Library, fast-check, Storybook 스토리 테스트(Vitest 브라우저 모드 + Playwright, axe 접근성 검사), E2E 테스트(Playwright), 시각 회귀(Playwright 스크린샷), Lighthouse CI, size-limit |
 | 문서 | Storybook 10 (`@storybook/nextjs-vite`) |
 | 배포 | Vercel(데모), Docker(standalone), GitHub Actions |
 
@@ -92,6 +92,10 @@ pnpm run dev    # https://localhost:4000
 | `pnpm test` | 단위·통합 테스트 |
 | `pnpm run test:storybook` | 모든 스토리 렌더링과 접근성 검사 |
 | `pnpm run test:e2e` | 프로덕션 빌드의 실제 화면 검사 (먼저 `build` 필요) |
+| `pnpm run test:coverage` | 단위 테스트 커버리지(v8). 로직 계층 80%, 전체는 기준선 아래로 내려가면 실패 |
+| `pnpm run test:visual` | 주요 화면 시각 회귀 + axe (Playwright Docker 이미지 안에서 실행, Docker 필요) |
+| `pnpm run size` / `lighthouse` | 번들 크기 예산(size-limit) / Lighthouse CI (먼저 `build` 필요) |
+| `pnpm check` | CI와 같은 검사를 한 번에 (lint → 서식 → 타입 → 커버리지 → 스토리 → 빌드 → 크기 → E2E → 시각 회귀 → Lighthouse) |
 
 전체 명령과 환경 변수는 [개발 가이드](docs/development.md)를 참고하세요.
 

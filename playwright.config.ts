@@ -9,19 +9,33 @@ const PORT = Number(process.env.E2E_PORT ?? 4100);
  */
 export default defineConfig({
   testDir: "./e2e",
+  // 시각 회귀 기준 이미지: OS(platform)별로 따로 둡니다. 커밋하는 것은 Linux(Docker) 이미지뿐입니다.
+  snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}-{platform}{ext}",
   timeout: 120_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : 4,
+  workers: 4,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  // 기준 이미지가 없을 때 CI에서 몰래 만들지 않고 실패시킴 (pnpm test:visual:update로만 만듦)
+  updateSnapshots: process.env.CI ? "none" : "missing",
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "chromium",
+      testIgnore: "visual.spec.ts",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    // 시각 회귀 (pnpm test:visual). Linux Docker 이미지 안에서 실행합니다(scripts/visual.sh).
+    {
+      name: "visual",
+      testMatch: "visual.spec.ts",
+      use: { ...devices["Desktop Chrome"] },
+    },
     // README 스크린샷 촬영 (pnpm screenshots). 검사가 아니라서 평소 E2E에는 포함하지 않습니다.
     {
       name: "screenshots",
@@ -30,7 +44,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm exec next start -p ${PORT}`,
+    // pnpm이 없는 Playwright Docker 이미지에서도 돌도록 next를 node로 직접 실행
+    command: `node node_modules/next/dist/bin/next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

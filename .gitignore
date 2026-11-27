@@ -43,3 +43,6 @@ storybook-static/
 test-results/
 playwright-report/
 coverage/
+
+# Lighthouse CI 결과 (pnpm lighthouse)
+.lighthouseci/

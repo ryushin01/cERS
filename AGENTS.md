@@ -33,8 +33,12 @@
 | `pnpm build`                          | Storybook을 `public/storybook`에 빌드한 뒤 앱 빌드(데모 모드)    |
 | `pnpm test:e2e`                       | 프로덕션 빌드 E2E(폭별 넘침, axe, 키보드, 조작 크기, 업무 흐름, 오프라인). 포트 기본 4100, 겹치면 `E2E_PORT` |
 | `pnpm screenshots`                    | README 스크린샷 다시 찍기(먼저 `build`)                          |
+| `pnpm test:visual` / `test:visual:update` | 주요 화면 시각 회귀 + axe. Playwright 공식 Docker 이미지(Linux) 안에서 실행(`scripts/visual.sh`), 기준 이미지 `e2e/__screenshots__/` |
+| `pnpm size` / `pnpm lighthouse`       | 번들 예산(`.size-limit.json`) / Lighthouse CI(`lighthouserc.json`, 빈 포트, 결과는 `.lighthouseci/`) |
+| `pnpm check`                          | CI와 같은 검사 한 번에(lint → format:check → typecheck → test:coverage → test:storybook → build → size → test:e2e → test:visual → lighthouse) |
 
-- CI(`.github/workflows/ci.yml`): `check` 작업(install → lint → format:check → typecheck → test → Playwright 설치 → test:storybook → build → test:e2e)과 `docker` 작업(운영 이미지 빌드 후 `/`와 `/storybook/index.html` 응답 확인)
+- CI(`.github/workflows/ci.yml`): `check` 작업(install → Playwright 브라우저(캐시) → `pnpm check`)과 `docker` 작업(운영 이미지 빌드 후 `/`와 `/storybook/index.html` 응답 확인). 문서(`*.md`·`docs/`)만 바뀐 PR은 두 작업을 건너뜀. `check` 작업 이름은 main 보호의 필수 검사라 바꾸지 않습니다.
+- 기준·예산: 커버리지는 로직 계층(hooks·utils·services·stores·middleware) 80%, 전체는 v2.8.4 기준선(`vitest.config.mts`). 이미 있는 예산·기준 숫자는 내리지 않습니다. 화면을 의도해서 바꾸면 `pnpm test:visual:update`로 기준 이미지를 다시 만들어 함께 커밋합니다.
 - pre-commit(husky): 스테이징 파일 lint-staged(eslint --fix, prettier) → `pnpm typecheck` → `pnpm test`
 - 개발 서버와 E2E·빌드가 같은 `.next`를 쓰므로 개발 서버를 켠 채 빌드하거나 E2E를 돌리지 않습니다. 화면을 추가하면 `e2e/helpers.ts`의 `PAGES`에 넣습니다.
 - 오프라인: 외부 요청 없이 모든 화면이 떠야 합니다(`e2e/offline.spec.ts`가 localhost 밖 요청을 모두 막고 확인). 글꼴은 CDN 대신 `pretendard` 패키지, 다음 우편번호 스크립트를 못 불러오면 주소검색 모달이 예시 주소로 대신합니다. 외부 스크립트·CDN을 새로 쓰지 않습니다.

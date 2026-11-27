@@ -6,8 +6,23 @@
 
 | 작업 | 내용 |
 |---|---|
-| Lint · Typecheck · Test · Storybook test · Build · E2E | `.nvmrc`의 Node 22와 `packageManager`의 pnpm으로 lint, 서식 검사, 타입 검사, 단위 테스트, 스토리 테스트(Chromium, 접근성 검사), 빌드(Storybook 포함), E2E 테스트. E2E가 실패하면 스크린샷과 기록을 아티팩트로 올립니다. |
-| Docker image | 운영용 Dockerfile로 이미지를 빌드하고, 컨테이너를 실행해 3000번 포트의 앱과 `/storybook/index.html` 응답 확인 |
+| Changed files | PR에서 바뀐 파일이 문서(`*.md`, `docs/`)뿐이면 아래 두 작업을 건너뜁니다(건너뛴 작업은 필수 검사에서 통과로 처리). |
+| Lint · Typecheck · Test · Storybook test · Build · E2E | `.nvmrc`의 Node 22와 `packageManager`의 pnpm으로 `pnpm check`를 실행합니다: lint, 서식 검사, 타입 검사, 단위 테스트 커버리지(기준 미달이면 실패, 표는 실행 요약에), 스토리 테스트(Chromium, 접근성 검사), 빌드(Storybook 포함), 번들 크기(size-limit), E2E, 시각 회귀(Playwright Docker 이미지, axe 포함), Lighthouse CI(점수 표는 실행 요약에). 빌드는 한 번만 하고 뒤 검사가 재사용합니다. 실패하면 보고서·스크린샷·커버리지·Lighthouse 결과를 3일 보관합니다. |
+| Docker image | 운영용 Dockerfile로 이미지를 빌드하고(레이어 캐시는 GitHub Actions 캐시), 컨테이너를 실행해 3000번 포트의 앱과 `/storybook/index.html` 응답 확인 |
+
+시간 줄이기: pnpm 저장소·Playwright 브라우저·Next.js·Storybook 빌드 캐시, Docker 레이어 캐시, 같은 브랜치의 이전 실행 취소(concurrency), 시각 회귀용 Docker 이미지는 검사와 동시에 미리 받기.
+
+#### 기준·예산
+
+| 항목 | 기준 | 설정 |
+|---|---|---|
+| 커버리지(로직 계층: hooks·utils·services·stores·middleware) | 줄·구문·함수·분기 80% | `vitest.config.mts` |
+| 커버리지(전체) | 도입 시점 기준선: 줄 77%, 구문 77%, 함수 70%, 분기 61% | `vitest.config.mts` |
+| 번들 크기(brotli) | 앱 JS 전체 560 kB(측정 516 kB), CSS 전체 32 kB(측정 29 kB) | `.size-limit.json` |
+| Lighthouse(로그인 화면, 데스크톱) | LH_BUDGETS | `lighthouserc.json` |
+| 시각 회귀 | 기준 이미지와 픽셀 비교(PC 1440×900, 모바일 390×844, 7개 화면) | `e2e/visual.spec.ts`, `e2e/__screenshots__/` |
+
+기준 이미지는 OS마다 글꼴 렌더링이 달라 Playwright 공식 Docker 이미지(`mcr.microsoft.com/playwright:v<버전>-noble`) 안에서 만들고 비교합니다. 화면을 의도해서 바꿨다면 `pnpm build` → `pnpm test:visual:update`로 다시 만들고 바뀐 이미지를 확인해 커밋합니다. CI에서는 기준 이미지가 없으면 만들지 않고 실패합니다.
 
 ### 의존성 자동 업데이트 (Dependabot)
 
