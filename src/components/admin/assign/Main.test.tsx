@@ -200,11 +200,21 @@ describe("배정관리", () => {
     const target = REGISTRATIONS.find((item) => item.rqstNo === first)!;
     const before = target.statCd;
 
+    // 다시 조회하는 동안 고르도록, 정렬을 바꾼 뒤의 조회 응답을 고른 뒤까지 붙잡아 둔다(목업 지연에 기대면 느린 CI에서 깨짐).
+    const realList = vi.mocked(getSupplimentListData).getMockImplementation()!;
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    vi.mocked(getSupplimentListData).mockImplementationOnce(async (...args) => {
+      await held;
+      return realList(...args);
+    });
+
     // 정렬을 바꿔 다시 조회하는 동안(앞 목록이 보이는 동안) 고르고, 그사이 다른 곳에서 배정되어 새 목록에서 빠짐
     await user.selectOptions(screen.getByRole("combobox", { name: "정렬 순서" }), "대출실행일 순");
     target.statCd = PROC_STAT_CD.MATCH;
     await user.click(screen.getByRole("checkbox", { name: `${first} 선택` }));
     expect(screen.getByText("1건 선택됨")).toBeInTheDocument();
+    release();
 
     await waitFor(() => expect(shownNumbers()).not.toContain(first), { timeout: 3000 });
     expect(screen.queryByText("1건 선택됨")).not.toBeInTheDocument();
