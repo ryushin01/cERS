@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PROC_STAT_CD } from "@constants/code";
-import { getSupplimentListData } from "@services/adminAssign";
+import { getSupplimentListData, patchBulkAssign } from "@services/adminAssign";
 import { REGISTRATIONS } from "@/mocks/data";
 import { mockDesktopMatchMedia, renderWithProviders } from "@/test/renderWithProviders";
 
@@ -14,7 +14,11 @@ import Main from "./Main";
 /* 기본은 실제 요청(목업 API), 실패 응답이 필요한 테스트에서만 한 번 바꿈 */
 vi.mock("@services/adminAssign", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@services/adminAssign")>();
-  return { ...actual, getSupplimentListData: vi.fn(actual.getSupplimentListData) };
+  return {
+    ...actual,
+    getSupplimentListData: vi.fn(actual.getSupplimentListData),
+    patchBulkAssign: vi.fn(actual.patchBulkAssign),
+  };
 });
 
 vi.mock("next/navigation", () => ({
@@ -156,6 +160,15 @@ describe("배정관리", () => {
     renderWithProviders(<Main />);
     await screen.findAllByText(/^DEMO-\d+$/, {}, { timeout: 3000 });
 
+    // 응답이 오기 전에 취소·다시 열기를 하도록, 배정 응답을 다시 연 뒤까지 붙잡아 둔다(목업 지연에 기대면 느린 CI에서 깨짐).
+    const realPatch = vi.mocked(patchBulkAssign).getMockImplementation()!;
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    vi.mocked(patchBulkAssign).mockImplementationOnce(async (body) => {
+      await held;
+      return realPatch(body);
+    });
+
     const [first, second] = shownNumbers() as string[];
     await user.click(screen.getByRole("checkbox", { name: `${first} 선택` }));
     await user.click(screen.getByRole("checkbox", { name: `${second} 선택` }));
@@ -171,6 +184,7 @@ describe("배정관리", () => {
     await user.click(within(dialog).getByRole("button", { name: "취소" }));
     await user.click(screen.getByRole("button", { name: "일괄 배정" }));
     await screen.findByRole("dialog", { name: "일괄 배정" });
+    release();
 
     // 앞 요청이 끝나면 목록은 갱신되지만, 다시 연 모달은 그대로
     await waitFor(() => expect(shownNumbers()).not.toContain(first), { timeout: 3000 });
