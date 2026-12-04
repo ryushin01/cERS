@@ -14,6 +14,13 @@ overrides:
   "postcss-selector-parser@6": "^6.1.5"
   "source-map-js@1": "^1.2.2"
   "yaml@2": "^2.8.3"
+  # ESLint 등 개발 도구가 쓰는 cross-spawn 7.0.x의 명령·인자 주입(Windows, critical·high, 7.1.0에서 고침)
+  "cross-spawn@<7.1.0": "^7.1.0"
+  # Storybook(vite-plugin-react-docgen-typescript)이 쓰는 glob 13.x의 ignore 패턴 braceExpandMax 누락(moderate).
+  # 13.x에는 고친 판이 없어 14.0.6 이상으로 올림(개발 도구에서만 쓰임)
+  "glob@>=13.0.5 <14.0.6": "^14.0.6"
+  # Storybook 등이 쓰는 ws 8.x의 pong 응답 메모리 고갈 DoS(GHSA-37g9-w4hg-h9qr, high, 8.23.0에서 고침)
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
 
 # 설치 스크립트를 실행해도 되는 의존성(pnpm 10부터 기본 차단)
 allowBuilds:
