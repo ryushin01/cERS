@@ -1,5 +1,6 @@
 # 빌드 산출물·의존성
 .next/
+.open-next/
 out/
 node_modules/
 next-env.d.ts

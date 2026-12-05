@@ -68,7 +68,7 @@ test("robots.txt와 sitemap.xml이 공개 화면만 안내한다", async ({ requ
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok(), "sitemap.xml 응답").toBe(true);
   const xml = await sitemap.text();
-  expect(xml).toContain("<loc>https://ers-ryushin01.vercel.app/</loc>");
+  expect(xml).toContain("<loc>https://ers-ryushin01.ryushin01.workers.dev/</loc>");
   expect(xml).not.toMatch(/\/(financial|admin|lawyer)/);
 });
 
@@ -80,7 +80,7 @@ test("홈과 업무 화면의 제목·설명·색인 설정", async ({ page }) =
   expect(description).not.toBe("홈 페이지");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://ers-ryushin01.vercel.app",
+    "https://ers-ryushin01.ryushin01.workers.dev",
   );
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });

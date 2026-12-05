@@ -6,6 +6,7 @@ package-lock.json
 
 # next.js
 .next/
+.open-next/
 out/
 next-env.d.ts
 *.tsbuildinfo
@@ -46,3 +47,7 @@ coverage/
 
 # Lighthouse CI 결과 (pnpm lighthouse)
 .lighthouseci/
+
+# Cloudflare
+.wrangler/
+.dev.vars
