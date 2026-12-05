@@ -65,3 +65,12 @@ pnpm run build:worker  # 배포 없이 빌드만(.open-next/)
 - 저장소 GitHub 시크릿에 Cloudflare 값이 없어 CI에서 배포하지 않습니다.
 - 무료 요금제 한도: 하루 10만 요청, 요청당 CPU 10ms, 메모리 128MB. 넘으면 오류(1102 등)로 실패하며 자동 과금은 없습니다.
 - 옛 운영(Vercel 프로젝트 `ers`)은 팀 일시 중지로 2026-12-06에 이쪽으로 옮겼습니다.
+
+### Vercel로 되돌리는 방법(2027-01-05 이후)
+
+Vercel 팀의 일시 중지가 풀리면(2027-01-05 예정) 다시 Vercel로 돌릴 수 있습니다. 앱 코드는 두 곳에서 같게 동작하므로 배포 설정만 바꾸면 됩니다.
+
+1. 마지막 Vercel 판은 태그 `v2.8.8`입니다(`vercel.json`은 이 태그에 있음: `main`만 배포, PR 미리보기 끔).
+2. 새 브랜치에서 `git checkout v2.8.8 -- vercel.json`으로 `vercel.json`을 되살리고, Vercel 프로젝트 `ers`가 GitHub 저장소에 연결되어 있는지 확인합니다. 환경 변수는 필요 없습니다.
+3. `NEXT_PUBLIC_SITE_URL`의 기본값(`src/constants/metadata.ts`)과 이 문서·README·RUNBOOK의 주소를 `https://ers-ryushin01.vercel.app`로 바꿉니다(테스트의 기대값 포함).
+4. PR로 병합하면 Vercel이 자동 배포합니다. Cloudflare Worker `ers-ryushin01`은 필요 없으면 `npx wrangler delete --name ers-ryushin01`로 지우고, `@opennextjs/cloudflare`·`wrangler`·`wrangler.jsonc`·`open-next.config.ts`·`build:worker`·`deploy` 스크립트도 함께 정리합니다.
