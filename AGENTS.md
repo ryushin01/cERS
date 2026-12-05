@@ -6,7 +6,7 @@
 
 - 금융기관·관리자용 부동산 전자등기 관리 웹 애플리케이션의 프론트엔드입니다(cERS = core Electronic Registration System). 진행이 중단된 프로토타입을 정리한 포트폴리오 프로젝트로, 백엔드 없이 목업 API로 동작합니다.
 - 화면 축(웹 하나에 역할별 경로): 금융기관(`/financial`) · 관리자(`/admin`) · 법무대리인(`/lawyer`, 미구현이며 남은 일은 진행하지 않기로 함)
-- 운영(데모): https://ers-ryushin01.vercel.app/ (로그인 화면에서 사용자 유형을 고르고 버튼만 누름) · Storybook: `/storybook`
+- 운영(데모): https://ers-ryushin01.ryushin01.workers.dev/ (로그인 화면에서 사용자 유형을 고르고 버튼만 누름) · Storybook: `/storybook`
 
 ## 2. 기술 스택과 구조
 
@@ -70,7 +70,7 @@
 
 ## 7. 배포·릴리스
 
-- Vercel 프로젝트 `ers`. `main`에 병합하면 자동 배포되고, 다른 브랜치와 PR 미리보기는 끕니다(`vercel.json`의 `git.deploymentEnabled`). 운영 이미지는 Docker(standalone)로도 빌드합니다.
+- Cloudflare Workers(무료 요금제) Worker `ers-ryushin01`(OpenNext 어댑터 `@opennextjs/cloudflare`, 설정 `wrangler.jsonc`·`open-next.config.ts`). 병합 뒤 이 Mac에서 `pnpm run deploy`(= Storybook 빌드 → OpenNext 빌드 → `wrangler deploy`, `wrangler login` 필요)로 올립니다. 저장소 시크릿이 없어 CI 배포는 두지 않습니다. 요청당 CPU 10ms 한도가 있어 서버에서 무거운 일을 하지 않습니다. 운영 이미지는 Docker(standalone)로도 빌드합니다. (2026-12-06 Vercel 팀 일시 중지로 Vercel에서 옮김)
 - 데모 모드: 기본으로 켜져 있습니다(`NEXT_PUBLIC_DEMO_MODE`를 `false`로 주지 않는 한). 로그인은 API 없이 세션에만 저장하고, API는 목업 어댑터(`src/mocks/adapter.ts`)가 응답하며, 변경은 `sessionStorage`에 남아 탭을 닫으면 초기화됩니다. 입장은 로그인 화면에서 사용자 유형(금융기관·관리자)을 고르고 **로그인**을 누릅니다.
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 행의 내용(굵은 제목 + `-` 목록).
 - 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `cERS 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
@@ -78,7 +78,7 @@
 ## 8. 보안·주의사항
 
 - 절대 금지: 비밀값을 `NEXT_PUBLIC_*`에 넣기(클라이언트 번들에 들어감), `.env*` 파일 커밋, `eslint-disable`·`--no-verify`로 검사·pre-commit 우회, `main` 직접 푸시.
-- 먼저 묻기: 새 런타임 의존성 추가, 빌드 설정(`next.config.ts`·`vercel.json`·Dockerfile·CI) 변경.
+- 먼저 묻기: 새 런타임 의존성 추가, 빌드 설정(`next.config.ts`·`wrangler.jsonc`·Dockerfile·CI) 변경.
 - CI·배포·릴리스 상태는 명령 결과(`gh run`, `gh release`, `curl`)로 확인한 뒤에만 말합니다.
 - 데모에 실제 API 주소나 유료 키를 넣지 않습니다. 목업 데이터에는 고객사 정보·연락처·로고·실제 문서를 넣지 않고 예시 값만 씁니다.
 - **Next.js 15 유지(레거시):** Next.js 16으로 올리지 않습니다. 사용자 유형별 접근 제어는 Next.js 15의 `src/middleware.ts`로 두고 16의 `proxy.ts`로 바꾸지 않습니다. `next`와 `eslint-config-next`는 같은 15.x로 맞추고 15 계열의 보안 패치만 받습니다(Dependabot도 메이저 제안 안 함). 15 계열 보안 패치가 끊기면 사용자와 상의해 업그레이드를 계획합니다. 경위: v2.1.0에서 16으로 올렸다가 v2.2.0에서 되돌림.

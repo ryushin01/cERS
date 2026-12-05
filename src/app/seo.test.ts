@@ -19,14 +19,14 @@ describe("robots", () => {
       allow: "/",
       disallow: ["/financial", "/admin", "/lawyer", "/api/"],
     });
-    expect(result.sitemap).toBe("https://ers-ryushin01.vercel.app/sitemap.xml");
+    expect(result.sitemap).toBe("https://ers-ryushin01.ryushin01.workers.dev/sitemap.xml");
   });
 });
 
 describe("sitemap", () => {
   it("로그인 없이 볼 수 있는 공개 화면만 담는다", () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toEqual(["https://ers-ryushin01.vercel.app/"]);
+    expect(urls).toEqual(["https://ers-ryushin01.ryushin01.workers.dev/"]);
     for (const url of urls) {
       expect(url).not.toMatch(/\/(financial|admin|lawyer|api)(\/|$)/);
     }

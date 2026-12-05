@@ -1,12 +1,12 @@
 # cERS - 전자등기 관리 시스템
 
 [![CI](https://github.com/ryushin01/cERS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/cERS/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-2.8.8-113662)
+![version](https://img.shields.io/badge/version-2.8.9-113662)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 금융기관·관리자용 부동산 전자등기 관리 웹 애플리케이션의 프론트엔드입니다. **cERS**는 **c**ore **E**lectronic **R**egistration **S**ystem의 줄임말입니다.
 
-**[데모 바로 보기](https://ers-ryushin01.vercel.app/)** · 로그인 화면에서 사용자 유형을 고르고 버튼만 누르면 됩니다.
+**[데모 바로 보기](https://ers-ryushin01.ryushin01.workers.dev/)** · 로그인 화면에서 사용자 유형을 고르고 버튼만 누르면 됩니다.
 
 > **프로젝트 상태:** 진행이 중단된 프로토타입을 정리한 **포트폴리오 프로젝트**입니다. 백엔드 없이 목업 API로 동작하고, 화면의 모든 데이터는 가상 데이터입니다. 고객사 정보·연락처·로고·샘플 문서는 제거하거나 예시 값으로 바꾸었습니다.
 
@@ -69,7 +69,7 @@
 | 스타일·UI | Tailwind CSS 3, antd(파일 업로드), swiper, react-datepicker |
 | 품질 | ESLint(import 정렬), Prettier, husky + lint-staged, Vitest + React Testing Library, fast-check, Storybook 스토리 테스트(Vitest 브라우저 모드 + Playwright, axe 접근성 검사), E2E 테스트(Playwright), 시각 회귀(Playwright 스크린샷), Lighthouse CI, size-limit |
 | 문서 | Storybook 10 (`@storybook/nextjs-vite`) |
-| 배포 | Vercel(데모), Docker(standalone), GitHub Actions |
+| 배포 | Cloudflare Workers(데모), Docker(standalone), GitHub Actions |
 
 ## 시작하기
 
@@ -130,7 +130,7 @@ src/
 | [개발 가이드](docs/development.md) | 전체 구조, 환경 변수, 프론트엔드 기준, import·코드 규칙, 단위·E2E 테스트 |
 | [데모 모드](docs/demo-mode.md) | 목업 API와 데이터 동작 |
 | [Storybook](docs/storybook.md) | 구성, 스토리 테스트, 배포, 바로 가기 버튼 |
-| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker, Vercel 배포 |
+| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker, Cloudflare Workers 배포 |
 | [아키텍처](docs/ARCHITECTURE.md) | 화면 구성, 폴더, 데이터 흐름, 상태 관리 |
 | [연동 가이드](docs/INTEGRATION.md) | 백엔드 API·인증·오류 처리, 외부 스크립트 |
 | [디자인 시스템](docs/DESIGN_SYSTEM.md) | 토큰, 공용 컴포넌트, 접근성 기준 |

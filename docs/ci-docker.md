@@ -52,6 +52,16 @@ docker compose -f docker/production/docker-compose.yml up --build
 > 베이스 이미지는 `node:22-alpine`입니다(`.nvmrc`와 같은 Node 22 LTS).
 > Dockerfile은 빌드 시 `.env.development` / `.env.production`을 복사하므로, Docker로 빌드하려면 해당 파일을 먼저 만들어야 합니다(데모 모드는 빈 파일이면 됩니다). 컨테이너는 standalone 빌드 결과물을 `node server.js`로 실행합니다.
 
-## Vercel 데모
+## Cloudflare Workers 데모
 
-Vercel 프로젝트 `ers`에 저장소가 연결되어 있어 `main`에 푸시하면 자동으로 운영 배포됩니다. 하루 배포 한도를 아끼려고 PR 미리보기 배포는 껐습니다(`vercel.json`의 `git.deploymentEnabled`). 데모 모드가 기본이라 환경 변수는 필요 없습니다.
+운영 주소는 https://ers-ryushin01.ryushin01.workers.dev/ 입니다. Next.js 앱을 `@opennextjs/cloudflare`(OpenNext)로 Worker `ers-ryushin01`(무료 요금제)에 올리고, 사용자 유형별 접근 제어(`src/middleware.ts`)도 그대로 Worker에서 실행됩니다. 설정은 `wrangler.jsonc`와 `open-next.config.ts`이고, 데모 모드가 기본이라 환경 변수·비밀값은 필요 없습니다.
+
+```bash
+# 병합 뒤 이 Mac에서(먼저 npx wrangler login)
+pnpm run deploy        # Storybook 빌드 → OpenNext 빌드 → wrangler deploy
+pnpm run build:worker  # 배포 없이 빌드만(.open-next/)
+```
+
+- 저장소 GitHub 시크릿에 Cloudflare 값이 없어 CI에서 배포하지 않습니다.
+- 무료 요금제 한도: 하루 10만 요청, 요청당 CPU 10ms, 메모리 128MB. 넘으면 오류(1102 등)로 실패하며 자동 과금은 없습니다.
+- 옛 운영(Vercel 프로젝트 `ers`)은 팀 일시 중지로 2026-12-06에 이쪽으로 옮겼습니다.

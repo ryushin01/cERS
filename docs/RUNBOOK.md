@@ -1,14 +1,14 @@
 # 운영 매뉴얼
 
-운영은 Vercel 데모(`https://ers-ryushin01.vercel.app/`)와 Docker 이미지(standalone) 두 가지입니다. 백엔드가 없는 목업 데모라 장애의 대부분은 배포·빌드 문제입니다.
+운영은 Cloudflare Workers 데모(`https://ers-ryushin01.ryushin01.workers.dev/`)와 Docker 이미지(standalone) 두 가지입니다. 백엔드가 없는 목업 데모라 장애의 대부분은 배포·빌드 문제입니다.
 
 ## 확인할 곳
 
 | 대상 | 위치 |
 | :--- | :--- |
-| 운영 데모 | `https://ers-ryushin01.vercel.app/` (로그인 화면에서 사용자 유형을 고르고 **로그인**) |
-| Storybook | `https://ers-ryushin01.vercel.app/storybook/index.html` |
-| 배포 | Vercel 프로젝트 `ers` (`main` 병합 때만 배포, 설정은 `vercel.json`) |
+| 운영 데모 | `https://ers-ryushin01.ryushin01.workers.dev/` (로그인 화면에서 사용자 유형을 고르고 **로그인**) |
+| Storybook | `https://ers-ryushin01.ryushin01.workers.dev/storybook/index.html` |
+| 배포 | Cloudflare Worker `ers-ryushin01` (병합 뒤 이 Mac에서 `pnpm run deploy`, 설정은 `wrangler.jsonc`) |
 | CI | GitHub Actions `ci.yml` (`gh run list`) |
 
 ## 장애 등급
@@ -22,15 +22,15 @@
 ## 배포 직후 확인
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://ers-ryushin01.vercel.app/
-curl -s -o /dev/null -w "%{http_code}\n" https://ers-ryushin01.vercel.app/storybook/index.html
+curl -s -o /dev/null -w "%{http_code}\n" https://ers-ryushin01.ryushin01.workers.dev/
+curl -sL -o /dev/null -w "%{http_code}\n" https://ers-ryushin01.ryushin01.workers.dev/storybook/index.html
 ```
 
-둘 다 200이어야 합니다. 운영 배포가 병합 커밋에서 READY인지도 Vercel에서 확인합니다.
+둘 다 200이어야 합니다. 배포가 병합 커밋 기준인지는 `npx wrangler deployments list --name ers-ryushin01`로 확인합니다.
 
 ## 롤백
 
-1. Vercel 대시보드의 Deployments에서 직전 정상 배포를 **Promote to Production**으로 되돌립니다(가장 빠름).
+1. 직전 정상 버전으로 되돌립니다: `npx wrangler rollback --name ers-ryushin01`(가장 빠름).
 2. 소스는 문제의 PR을 되돌리는 PR로 고칩니다(`main`에 직접 푸시하지 않음). 되돌릴 때는 `git revert -m 1 <병합 커밋>`으로 브랜치를 만들어 PR로 올립니다.
 3. Docker로 운영 중이면 직전 태그로 이미지를 다시 빌드합니다(`docs/ci-docker.md`).
 

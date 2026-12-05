@@ -45,7 +45,7 @@ FSD가 아니라 역할별 폴더입니다(그대로 유지).
 
 ## 렌더링
 
-페이지(`page.tsx`)는 서버 컴포넌트로 `metadata`를 선언하고 레이아웃(`CommonLayout`, `Footer`)과 화면 본문(`Main` 등)을 조립합니다. 상호작용이 있는 본문과 `Provider`는 클라이언트 컴포넌트입니다. 프로덕션은 `output: "standalone"`으로 빌드해 Docker에서 `node server.js`로 실행하고, Vercel 데모는 같은 소스를 자동 배포합니다. 배포·검사는 `docs/ci-docker.md`에 있습니다.
+페이지(`page.tsx`)는 서버 컴포넌트로 `metadata`를 선언하고 레이아웃(`CommonLayout`, `Footer`)과 화면 본문(`Main` 등)을 조립합니다. 상호작용이 있는 본문과 `Provider`는 클라이언트 컴포넌트입니다. 프로덕션은 `output: "standalone"`으로 빌드해 Docker에서 `node server.js`로 실행하고, Cloudflare Workers 데모는 같은 소스를 OpenNext로 빌드해 올립니다. 배포·검사는 `docs/ci-docker.md`에 있습니다.
 
 ## 오프라인
 
