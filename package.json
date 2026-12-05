@@ -1,6 +1,6 @@
 {
   "name": "cers",
-  "version": "2.8.7",
+  "version": "2.8.8",
   "private": true,
   "scripts": {
     "dev": "next dev -p 4000 --experimental-https",
@@ -26,6 +26,7 @@
     "test:visual:update": "bash scripts/visual.sh --update-snapshots",
     "size": "size-limit",
     "lighthouse": "node scripts/lighthouse.mjs",
+    "analyze": "ANALYZE=true pnpm run build:app",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm test:storybook && pnpm build && pnpm size && pnpm test:e2e && pnpm test:visual && pnpm lighthouse"
   },
   "dependencies": {
@@ -50,6 +51,7 @@
     "@axe-core/playwright": "4.14.0",
     "@eslint/eslintrc": "^3.3.7",
     "@lhci/cli": "^0.16.1",
+    "@next/bundle-analyzer": "15.5.29",
     "@playwright/test": "1.65.0",
     "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "10.6.6",
