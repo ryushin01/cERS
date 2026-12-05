@@ -1,6 +1,6 @@
 # cERS — 에이전트 작업 안내
 
-이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `docs/demo-mode.md`, `docs/ci-docker.md`, `CHANGELOG.md`에 있습니다.
+이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `docs/ARCHITECTURE.md`, `docs/demo-mode.md`, `docs/ci-docker.md`(CI·배포), `docs/RUNBOOK.md`, `docs/INTEGRATION.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `ROADMAP.md`, `SECURITY.md`, `CHANGELOG.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -25,7 +25,7 @@
 
 | 명령                                  | 내용                                                             |
 | ------------------------------------- | ---------------------------------------------------------------- |
-| `pnpm lint`                           | ESLint(경고 0, import 정렬)                                      |
+| `pnpm lint`                           | ESLint(경고 0, import 정렬, jsx-a11y recommended) + Stylelint(CSS) |
 | `pnpm format:check`                   | Prettier(`*.md` 제외)                                            |
 | `pnpm typecheck`                      | `tsc --noEmit`                                                   |
 | `pnpm test` / `pnpm test:coverage`    | 단위(Vitest + Testing Library, fast-check)                       |
@@ -39,17 +39,18 @@
 
 - CI(`.github/workflows/ci.yml`): `check` 작업(install → Playwright 브라우저(캐시) → `pnpm check`)과 `docker` 작업(운영 이미지 빌드 후 `/`와 `/storybook/index.html` 응답 확인). 문서(`*.md`·`docs/`)만 바뀐 PR은 두 작업을 건너뜀. `check` 작업 이름은 main 보호의 필수 검사라 바꾸지 않습니다.
 - 기준·예산: 커버리지는 로직 계층(hooks·utils·services·stores·middleware) 80%, 전체는 v2.8.4 기준선(`vitest.config.mts`). 이미 있는 예산·기준 숫자는 내리지 않습니다. 화면을 의도해서 바꾸면 `pnpm test:visual:update`로 기준 이미지를 다시 만들어 함께 커밋합니다.
-- pre-commit(husky): 스테이징 파일 lint-staged(eslint --fix, prettier) → `pnpm typecheck` → `pnpm test`
+- pre-commit(husky): 스테이징 파일 lint-staged(eslint --fix, stylelint --fix, prettier) → `pnpm typecheck` → `pnpm test`
 - 개발 서버와 E2E·빌드가 같은 `.next`를 쓰므로 개발 서버를 켠 채 빌드하거나 E2E를 돌리지 않습니다. 화면을 추가하면 `e2e/helpers.ts`의 `PAGES`에 넣습니다.
 - 오프라인: 외부 요청 없이 모든 화면이 떠야 합니다(`e2e/offline.spec.ts`가 localhost 밖 요청을 모두 막고 확인). 글꼴은 CDN 대신 `pretendard` 패키지, 다음 우편번호 스크립트를 못 불러오면 주소검색 모달이 예시 주소로 대신합니다. 외부 스크립트·CDN을 새로 쓰지 않습니다.
 - 테스트 원칙(Testing Library): 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. 단위·컴포넌트는 Vitest + React Testing Library(jsdom), 스토리는 Vitest 브라우저 모드(`@storybook/addon-vitest`, a11y 애드온), 화면 흐름은 Playwright E2E, 접근성은 axe(`@axe-core/playwright`, Storybook a11y)로 검사합니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
 
 ## 5. 코드 스타일
 
+- Stylelint(`.stylelintrc.json`, `stylelint-config-standard`): CSS 클래스는 kebab-case(앞 밑줄 하나 허용). 규칙을 끄는 주석을 쓰지 않습니다.
 - Prettier(`.prettierrc.json`): 너비 100, 큰따옴표, 세미콜론, trailing comma all, CSS는 들여쓰기 4. 문서(`*.md`)는 손으로 맞춘 표 때문에 Prettier에서 제외합니다.
 - import 순서(`simple-import-sort`): `react` → `next` → 외부 패키지 → 내부 alias(`@components` 등) → 상대 경로 → `import type` → CSS, 그룹 사이 빈 줄. `tsconfig.json`에 alias를 더하면 `eslint.config.mjs`의 `INTERNAL_ALIASES`에도 더합니다.
 - 공통 부품 사용: 화면 크기는 `useResponsive`, 탭은 `TabGroup`, 하나를 고르는 버튼 묶음은 `ButtonGroup`(`aria-pressed`), 대화상자 초점은 `useDialog`, 표는 `TableHead`·`BodyCell`·`InfoTableSection`, 사유 모달은 `ProcessReasonModal`, 금액은 `utils/amountUtil`, 중복 제출은 `useSubmitLock`, 저장 요청은 `mutate(데이터)`로 직접 넘깁니다. 로그인 정보는 `AUTH_STORAGE_KEY`, 그 밖의 저장소 키는 `src/constants/storage.ts`에 둡니다.
-- 접근성(WCAG 2.2·KWCAG 2.2, WAI-ARIA 1.2): 네이티브 HTML 우선, 역할을 주면 키보드 동작까지 구현, 텍스트 대비 4.5:1, 모든 기능 키보드 가능·초점 표시, 누를 수 있는 컨트롤 24×24px 이상(권장 44, 못 키우면 `::after`로 영역만 넓힘), 보이는 라벨이 없는 `Select`·`InputField`는 `ariaLabel`, `IconButton`은 이름 필수, 오류는 `aria-describedby`로 연결하고 초점 이동, 바뀌는 안내는 `role="status"`. 숨긴 입력은 `display: none`이 아니라 `sr-only`. axe 통과가 KWCAG 준수는 아니므로 새 화면은 직접 점검합니다. 자동 검사는 `eslint-config-next`(`next/core-web-vitals`)에 든 jsx-a11y 규칙과 axe(Storybook·Playwright)이며, 표준과 다른 점으로 jsx-a11y recommended 전체는 켜지 않았습니다.
+- 접근성(WCAG 2.2·KWCAG 2.2, WAI-ARIA 1.2): 네이티브 HTML 우선, 역할을 주면 키보드 동작까지 구현, 텍스트 대비 4.5:1, 모든 기능 키보드 가능·초점 표시, 누를 수 있는 컨트롤 24×24px 이상(권장 44, 못 키우면 `::after`로 영역만 넓힘), 보이는 라벨이 없는 `Select`·`InputField`는 `ariaLabel`, `IconButton`은 이름 필수, 오류는 `aria-describedby`로 연결하고 초점 이동, 바뀌는 안내는 `role="status"`. 숨긴 입력은 `display: none`이 아니라 `sr-only`. axe 통과가 KWCAG 준수는 아니므로 새 화면은 직접 점검합니다. 자동 검사는 `eslint-plugin-jsx-a11y` recommended 전체와 axe(Storybook·Playwright)입니다. 스크롤 영역(`role="region"` + `tabIndex={0}`)을 위해 `no-noninteractive-tabindex`의 허용 역할에 `region`만 더했습니다(규칙은 켜 둠).
 - 테스트는 실행 PC의 시간대와 무관하게 같은 결과가 나오게 쓰고, 서버 코드 테스트는 맨 위에 `// @vitest-environment node`를 적습니다.
 - TypeScript strict(`tsconfig.json`의 `"strict": true`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다.
 
