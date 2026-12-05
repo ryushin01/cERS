@@ -57,7 +57,7 @@
 }
 
 /* NOTE: 모바일 해상도 */
-@media screen and (min-width: 320px) and (max-width: 768px) {
+@media screen and (width >= 320px) and (width <= 768px) {
     ._responsive-swiper-wrapper {
         ._responsive-swiper {
             .swiper-slide {
@@ -68,7 +68,7 @@
 }
 
 /* NOTE: 태블릿 해상도(세로 모드) */
-@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+@media screen and (width >= 768px) and (width <= 1024px) and (orientation: portrait) {
     ._responsive-swiper-wrapper {
         ._responsive-swiper {
             .swiper-slide {
@@ -79,7 +79,7 @@
 }
 
 /* NOTE: 태블릿 해상도(가로 모드) */
-@media screen and (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+@media screen and (width >= 1024px) and (width <= 1366px) and (orientation: landscape) {
     ._responsive-swiper-wrapper {
         ._responsive-swiper {
             .swiper-slide {
@@ -90,7 +90,7 @@
 }
 
 /* NOTE: 모바일 ~ 태블릿 해상도 */
-@media screen and (min-width: 320px) and (max-width: 1366px) {
+@media screen and (width >= 320px) and (width <= 1366px) {
     ._responsive-swiper-wrapper {
         @apply h-[44vh];
 

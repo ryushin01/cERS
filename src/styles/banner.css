@@ -1,4 +1,4 @@
-@media screen and (min-width: 1367px) {
+@media screen and (width >= 1367px) {
     ._banner-container {
         @apply flex justify-between flex-grow pt-12 px-[60px] pb-[122px] bg-[url(/images/desktop-banner-image.png)] bg-cover bg-no-repeat border-none rounded-t-3xl text-ers-grayscale-0 bg-ers-main-100;
 
@@ -61,7 +61,7 @@
 }
 
 /* ✅ 태블릿 (768px ~ 1366px) */
-@media screen and (min-width: 768px) and (max-width: 1366px) {
+@media screen and (width >= 768px) and (width <= 1366px) {
     ._banner-container {
         @apply grid w-full h-full p-10 pb-14 bg-[url(/images/mobile-banner-image.png)] bg-cover bg-no-repeat border-none  text-ers-grayscale-0 bg-ers-main-100;
 
@@ -124,9 +124,10 @@
 }
 
 /* ✅ 모바일 (320px ~ 768px) */
-@media screen and (min-width: 320px) and (max-width: 768px) {
+@media screen and (width >= 320px) and (width <= 768px) {
     ._banner-container {
         @apply w-full h-full pt-10 px-6 pb-14 bg-[url(/images/mobile-banner-image.png)] bg-cover bg-no-repeat border-none text-ers-grayscale-0 bg-ers-main-100;
+
         /* grid-template-columns: 1fr; */
 
         /* 배너 왼쪽 영역 */
@@ -188,7 +189,7 @@
 }
 
 /* 인사말과 오른쪽 건수 카드가 한 줄에 들어가지 않는 폭: 글자 중간에서 꺾이지 않도록 인사말을 두 줄로 표시 */
-@media screen and (min-width: 1367px) and (max-width: 1799px) {
+@media screen and (width >= 1367px) and (width <= 1799px) {
     ._banner-container ._banner-left-content ._banner-text {
         @apply flex-col gap-y-0 whitespace-nowrap;
     }

@@ -1,0 +1,35 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "tailwind",
+          "apply",
+          "layer",
+          "theme",
+          "config",
+          "source",
+          "utility",
+          "variant",
+          "custom-variant",
+          "plugin"
+        ]
+      }
+    ],
+    "at-rule-prelude-no-invalid": [
+      true,
+      {
+        "ignoreAtRules": ["apply"]
+      }
+    ],
+    "selector-class-pattern": [
+      "^_?[a-zA-Z][a-zA-Z0-9]*([-_]{1,2}[a-zA-Z0-9]+)*$",
+      {
+        "message": "클래스 이름은 이 저장소의 관례(kebab-case, 앞에 밑줄 하나 허용)나 외부 라이브러리의 BEM 이름을 따릅니다."
+      }
+    ],
+    "no-descending-specificity": null
+  }
+}

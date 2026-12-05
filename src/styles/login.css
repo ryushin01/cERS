@@ -6,7 +6,8 @@
 
         ._login-inner-wrapper {
             @apply flex flex-col w-[640px] my-10 px-[90px] py-[60px] items-center rounded-3xl bg-ers-grayscale-0;
-            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.06);
+
+            box-shadow: 0 4px 20px 0 rgb(0 0 0 / 6%);
 
             ._login-section {
                 @apply w-full;
@@ -52,6 +53,7 @@
 
                             &::after {
                                 content: "";
+
                                 @apply absolute inset-x-0 -inset-y-[3px];
                             }
                         }
@@ -62,7 +64,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width <= 768px) {
     ._login-outer-wrapper {
         main {
             ._login-inner-wrapper {

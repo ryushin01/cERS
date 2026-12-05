@@ -13,6 +13,7 @@
 
             &::after {
                 @apply absolute -inset-px border border-ers-main-100;
+
                 content: "";
             }
 
@@ -33,13 +34,17 @@
             @apply border-r-0;
         }
 
-        /*&[aria-pressed="true"] {*/
-        /*    @apply -ml-1 border-ers-main-100 text-ers-main-100;*/
+        /* &[aria-pressed="true"] { */
 
-        /*    & + button {*/
-        /*        @apply border-l-0;*/
-        /*    }*/
-        /*}*/
+        /*    @apply -ml-1 border-ers-main-100 text-ers-main-100; */
+
+        /*    & + button { */
+
+        /*        @apply border-l-0; */
+
+        /*    } */
+
+        /* } */
 
         &:first-child {
             @apply rounded-l-md border-l;

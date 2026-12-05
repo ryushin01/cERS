@@ -46,6 +46,18 @@ const eslintConfig = [
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // 접근성 규칙: jsx-a11y recommended 전체(next/core-web-vitals는 일부 규칙만 켬)
+  ...compat.extends("plugin:jsx-a11y/recommended"),
+  {
+    // 가로·세로로 스크롤되는 영역(표 래퍼, 문서 뷰어)은 키보드로 움직일 수 있도록 tabIndex={0}과 role="region"을 함께 씁니다(WCAG 2.1.1).
+    // 규칙을 끄지 않고, 허용 역할에 region만 더합니다.
+    rules: {
+      "jsx-a11y/no-noninteractive-tabindex": [
+        "error",
+        { tags: [], roles: ["tabpanel", "region"], allowExpressionValues: true },
+      ],
+    },
+  },
   {
     // import 순서 자동 정렬. `pnpm lint:fix`로 자동 수정되고, 커밋할 때 lint-staged가 실행합니다.
     // 순서: react → next → 외부 패키지 → 내부 alias → 상대경로 → import type → 사이드 이펙트(CSS 등)

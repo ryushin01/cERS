@@ -39,7 +39,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width <= 768px) {
     ._datepicker {
         .react-datepicker-wrapper {
             .react-datepicker__input-container {

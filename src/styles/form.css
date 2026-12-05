@@ -15,7 +15,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width <= 768px) {
     ._change-password-form {
         @apply px-4;
     }

@@ -8,6 +8,7 @@
 
     ._storybook-link-texts {
         @apply flex flex-col flex-1 gap-y-[2px] text-left;
+
         word-break: keep-all;
 
         ._description {
@@ -22,7 +23,8 @@
     &:hover,
     &:focus-visible {
         @apply border-ers-main-60 bg-ers-main-5;
-        box-shadow: 0 8px 24px -12px rgba(17, 54, 98, 0.45);
+
+        box-shadow: 0 8px 24px -12px rgb(17 54 98 / 45%);
 
         ._storybook-link-icon {
             transform: rotate(-8deg) scale(1.06);
@@ -42,7 +44,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width <= 768px) {
     ._storybook-link {
         @apply gap-x-3 px-4 py-4;
 
@@ -60,11 +62,12 @@
  */
 ._storybook-transition {
     @apply fixed inset-0 _flex-center;
+
     z-index: 10001;
     background:
         radial-gradient(
             circle at var(--origin-x) var(--origin-y),
-            rgba(95, 145, 194, 0.35),
+            rgb(95 145 194 / 35%),
             transparent 55%
         ),
         linear-gradient(135deg, #113662 0%, #15448b 55%, #0b56a7 100%);
@@ -73,6 +76,7 @@
 
     ._storybook-transition-stage {
         @apply flex flex-col items-center gap-y-8;
+
         animation: ers-sb-zoom 0.35s cubic-bezier(0.5, 0, 0.75, 0) 1.05s forwards;
     }
 
@@ -84,9 +88,11 @@
 
         span {
             @apply block rounded-[10px];
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+
+            background: rgb(255 255 255 / 14%);
+            border: 1px solid rgb(255 255 255 / 28%);
             opacity: 0;
+
             /* 조각마다 다른 위치·각도에서 출발 (--dx·--dy·--r은 StorybookLink.tsx에서 지정) */
             transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.3);
             animation: ers-sb-assemble 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
@@ -96,6 +102,7 @@
         /* 강조 조각: 로고의 도장 색(노랑) */
         span:nth-child(6) {
             @apply rounded-full;
+
             background: #fabe00;
             border-color: #fabe00;
         }
@@ -103,13 +110,14 @@
         span:nth-child(1),
         span:nth-child(5),
         span:nth-child(9) {
-            background: rgba(255, 255, 255, 0.92);
-            border-color: rgba(255, 255, 255, 0.92);
+            background: rgb(255 255 255 / 92%);
+            border-color: rgb(255 255 255 / 92%);
         }
     }
 
     ._storybook-transition-caption {
         @apply flex flex-col items-center gap-y-1 text-ers-grayscale-0;
+
         opacity: 0;
         transform: translateY(12px);
         animation: ers-sb-caption 0.4s ease-out 0.6s forwards;
@@ -120,6 +128,7 @@
 
         span {
             @apply text-sm;
+
             opacity: 0.75;
         }
     }
