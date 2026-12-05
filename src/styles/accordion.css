@@ -10,9 +10,11 @@
             @apply flex;
         }
 
-        /*& > span:not(._accordion-toggle-icon) {*/
-        /*    @apply gap-x-[2.5vw];*/
-        /*}*/
+        /* & > span:not(._accordion-toggle-icon) { */
+
+        /*    @apply gap-x-[2.5vw]; */
+
+        /* } */
 
         ._top-titles {
             @apply w-8/12 text-left;
@@ -94,7 +96,7 @@
 }
 
 /* NOTE: 모바일 ~ 태블릿 해상도 */
-@media screen and (min-width: 320px) and (max-width: 1366px) {
+@media screen and (width >= 320px) and (width <= 1366px) {
     ._accordion {
         ._accordion-trigger {
             @apply p-3;

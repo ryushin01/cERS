@@ -18,7 +18,7 @@ function Harness({ onClose }: { onClose: () => void }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
-      <button autoFocus>계정 메뉴</button>
+      <button ref={(element) => element?.focus()}>계정 메뉴</button>
       <p>바깥 영역</p>
       <AccountLayer
         level={MEMB_GB_CD.FINANCIAL}

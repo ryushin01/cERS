@@ -10,12 +10,12 @@
 
         ._spinner {
             transform-origin: center;
-            animation: _spinner 0.75s infinite linear;
+            animation: spinner 0.75s infinite linear;
         }
     }
 }
 
-@keyframes _spinner {
+@keyframes spinner {
     100% {
         transform: rotate(360deg);
     }

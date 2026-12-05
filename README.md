@@ -1,7 +1,7 @@
 # cERS - 전자등기 관리 시스템
 
-[![CI](https://github.com/ryushin01/cERS/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/cERS/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-2.8.6-113662)
+[![CI](https://github.com/ryushin01/cERS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/cERS/actions/workflows/ci.yml)
+![version](https://img.shields.io/badge/version-2.8.7-113662)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 금융기관·관리자용 부동산 전자등기 관리 웹 애플리케이션의 프론트엔드입니다. **cERS**는 **c**ore **E**lectronic **R**egistration **S**ystem의 줄임말입니다.
@@ -130,7 +130,13 @@ src/
 | [개발 가이드](docs/development.md) | 전체 구조, 환경 변수, 프론트엔드 기준, import·코드 규칙, 단위·E2E 테스트 |
 | [데모 모드](docs/demo-mode.md) | 목업 API와 데이터 동작 |
 | [Storybook](docs/storybook.md) | 구성, 스토리 테스트, 배포, 바로 가기 버튼 |
-| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker |
+| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker, Vercel 배포 |
+| [아키텍처](docs/ARCHITECTURE.md) | 화면 구성, 폴더, 데이터 흐름, 상태 관리 |
+| [연동 가이드](docs/INTEGRATION.md) | 백엔드 API·인증·오류 처리, 외부 스크립트 |
+| [디자인 시스템](docs/DESIGN_SYSTEM.md) | 토큰, 공용 컴포넌트, 접근성 기준 |
+| [운영 매뉴얼](docs/RUNBOOK.md) | 배포 확인, 롤백, 자주 겪는 문제 |
+| [기술 결정 기록](docs/adr/001-nextjs-15-app-router.md) | Next.js 15 유지 결정 |
+| [로드맵](ROADMAP.md) · [보안 정책](SECURITY.md) | 진행 현황, 취약점 제보와 보안 기준 |
 | [에디터 설정](docs/editor-setup.md) | IntelliJ, VS Code |
 | [백엔드에 필요한 API](docs/backend-api.md) | 일괄 배정·감사기록·통계·내보내기 등 추가 기능이 쓰는 API 계약(요청·응답·서버 규칙) |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | 로그인과 화면 이동, API 요청 경로(목업 어댑터), 관리자 배정 등록 |

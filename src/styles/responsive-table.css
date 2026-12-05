@@ -35,6 +35,7 @@
 
             &::after {
                 content: "";
+
                 @apply absolute inset-x-0 -inset-y-[3px];
             }
         }
@@ -339,19 +340,13 @@
         &._no-thead {
             ._responsive-table {
                 tr {
+                    /* 항목 이름이 잘리지 않을 고정 폭 (비율이면 좁은 화면에서 "도…"처럼 잘림) */
                     th {
-                        @apply bg-ers-main-0;
+                        @apply bg-ers-main-0 w-[104px] px-3;
                     }
 
                     td {
                         @apply bg-ers-grayscale-0;
-                    }
-                }
-
-                tr {
-                    /* 항목 이름이 잘리지 않을 고정 폭 (비율이면 좁은 화면에서 "도…"처럼 잘림) */
-                    th {
-                        @apply w-[104px] px-3;
                     }
                 }
             }
@@ -359,7 +354,7 @@
     }
 }
 
-@media screen and (max-width: 1280px) {
+@media screen and (width <= 1280px) {
     ._responsive-table-outer-wrapper {
         @apply py-9 pb-10 px-4 mt-6 -mx-4 border-t border-ers-grayscale-40 bg-ers-grayscale-0;
     }
@@ -453,15 +448,13 @@
 
                 &._col-7-type {
                     tr {
+                        display: grid;
+                        grid-template-columns: repeat(6, minmax(0, 1fr));
+
                         th:nth-child(n),
                         td:nth-child(n) {
                             @apply w-auto;
                         }
-                    }
-
-                    tr {
-                        display: grid;
-                        grid-template-columns: repeat(6, minmax(0, 1fr));
 
                         th:nth-child(1),
                         td:nth-child(1),
@@ -598,7 +591,7 @@
 }
 
 /* 9컬럼 표(등기관리): 넓은 화면(1800~)보다 좁으면 글자와 여백을 줄이고, 칸 폭을 항목 내용에 맞게 조정 */
-@media screen and (min-width: 1367px) and (max-width: 1799px) {
+@media screen and (width >= 1367px) and (width <= 1799px) {
     /* 7컬럼 표(현황조회)의 "접수검토중 [번호]"도 같은 폭에서 잘리므로 글자·여백을 함께 줄임 */
     ._responsive-table-inner-wrapper._has-thead ._responsive-table._col-7-type tr {
         th,
@@ -640,7 +633,7 @@
 }
 
 /* 9컬럼 표(등기관리)는 칸을 줄일 수 없으므로 태블릿·모바일에서는 표를 가로로 스크롤 */
-@media screen and (max-width: 1366px) {
+@media screen and (width <= 1366px) {
     ._responsive-table-inner-wrapper._has-thead:has(._col-9-type) {
         @apply overflow-x-auto;
 
@@ -651,7 +644,7 @@
 }
 
 /* 5컬럼 표(홈 실시간 등기현황 등): 화면을 반으로 나눠 쓰는 폭(1536~1919)에서 글자가 잘리지 않도록 조정 */
-@media screen and (min-width: 1536px) and (max-width: 1919px) {
+@media screen and (width >= 1536px) and (width <= 1919px) {
     ._responsive-table-inner-wrapper._has-thead ._responsive-table._col-5-type tr,
     ._responsive-table-inner-wrapper._has-thead ._responsive-table._col-2-type tr {
         th,
@@ -666,17 +659,13 @@
 }
 
 /* 표가 세로로 쌓이는 화면: 고정 높이가 내용(주소 입력칸 등)을 가리지 않게 하고, 빈 칸은 숨김 */
-@media screen and (max-width: 1280px) {
+@media screen and (width <= 1280px) {
     ._responsive-table-inner-wrapper._no-thead._admin ._responsive-table tbody tr {
-        th,
-        td {
-            @apply h-auto min-h-[54px];
-        }
-
         /* 좁은 칸에서는 잘라 내지 않고 줄바꿈 */
         th,
         td {
-            @apply overflow-visible;
+            @apply h-auto min-h-[54px] overflow-visible;
+
             white-space: normal;
         }
 
@@ -687,7 +676,7 @@
 }
 
 /* 모바일 */
-@media screen and (max-width: 767px) {
+@media screen and (width <= 767px) {
     /* 공지사항 표: 등록일이 잘리지 않는 고정 폭 */
     ._responsive-table-inner-wrapper._has-thead ._responsive-table._col-2-type tr {
         th:first-child,

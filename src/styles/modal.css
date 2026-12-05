@@ -8,6 +8,7 @@
 
     ._modal-container-wrapper {
         @apply flex flex-col h-full;
+
         max-height: inherit;
 
         ._modal-header {
@@ -51,7 +52,7 @@
 }
 
 /* NOTE: 모바일 ~ 태블릿 해상도 */
-@media screen and (min-width: 320px) and (max-width: 1366px) {
+@media screen and (width >= 320px) and (width <= 1366px) {
     ._modal-container {
         ._modal-container-wrapper {
             @apply flex flex-col h-full;

@@ -3,6 +3,7 @@
 
     ._tab-list {
         @apply flex items-center justify-around overflow-x-auto;
+
         /* 탭이 많아 화면을 넘으면 글자를 세로로 쌓지 않고 가로로 스크롤 */
         scrollbar-width: none;
 
@@ -36,7 +37,7 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width <= 768px) {
     ._tab-container {
         @apply py-0;
 

@@ -1,12 +1,12 @@
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
+    appearance: none;
     margin: 0;
 }
 
 /* Firefox  */
 input[type="number"] {
-    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
 input::-ms-clear,
@@ -107,10 +107,6 @@ input::placeholder {
         &._read-only {
             @apply pointer-events-none;
         }
-
-        /*._label-text {*/
-        /*  @apply min-w-40;*/
-        /*}*/
     }
 
     /* htmlFor만 있는 경우 스타일링 */
@@ -126,39 +122,10 @@ input::placeholder {
             }
         }
     }
-
-    &._read-only {
-        @apply pointer-events-none;
-    }
 }
 
 ._read-only {
     @apply pointer-events-none;
-}
-
-/* labelText/htmlFor 둘다 없는 경우 스타일링 */
-&._only-input {
-    @apply border-none bg-transparent w-full flex;
-
-    &:has(input:disabled) {
-        @apply bg-ers-grayscale-30 text-ers-grayscale-0 pointer-events-none;
-
-        &._error {
-            @apply border-none;
-        }
-    }
-
-    input._read-only {
-        @apply pointer-events-none;
-    }
-
-    &:focus-within {
-        @apply border-ers-main-100;
-    }
-
-    &:has(input:focus) {
-        @apply border-ers-main-100;
-    }
 }
 
 /* password label */
@@ -323,8 +290,9 @@ input::placeholder {
         @apply px-0 bg-transparent border-none text-ers-grayscale-80 flex-1 overflow-hidden;
     }
 
+    /* 헤더 의뢰번호 검색: 입력이 둥근 칸의 높이(40px)를 채움 */
     input {
-        @apply w-full;
+        @apply w-full self-stretch;
     }
 }
 
@@ -387,9 +355,4 @@ input::placeholder {
             padding-block: 1rem;
         }
     }
-}
-
-/* 헤더 의뢰번호 검색: 입력이 둥근 칸의 높이(40px)를 채움 */
-._search-input-label input {
-    @apply self-stretch;
 }

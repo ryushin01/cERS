@@ -10,7 +10,7 @@
     }
 }
 
-@media screen and (max-width: 1280px) {
+@media screen and (width <= 1280px) {
     ._filter-table-wrapper {
         @apply border-none rounded-none bg-transparent;
 
