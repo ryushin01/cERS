@@ -1,4 +1,9 @@
+import bundleAnalyzer from "@next/bundle-analyzer";
+
 import type { NextConfig } from "next";
+
+// ANALYZE=true일 때만 번들 분석 보고서를 만든다(평소 빌드 결과는 그대로).
+const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -40,4 +45,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

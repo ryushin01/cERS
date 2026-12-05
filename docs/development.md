@@ -37,6 +37,7 @@ pnpm run dev
 | `pnpm run dev` | 개발 서버 (HTTPS, 4000번 포트, 로컬 인증서 자동 생성) |
 | `pnpm run build` | Storybook 빌드(`public/storybook`) 후 프로덕션 빌드 (`output: "standalone"`) |
 | `pnpm run build:app` | Storybook 없이 앱만 빌드 |
+| `pnpm run analyze` | 번들 분석: `ANALYZE=true`로 앱을 빌드하며 `@next/bundle-analyzer` 보고서(`.next/analyze/*.html`)를 만듦. 평소 빌드에는 영향 없음 |
 | `pnpm run start` | 빌드 결과물 실행 |
 | `pnpm run storybook` | Storybook 개발 서버 (`http://localhost:6006`) |
 | `pnpm run build-storybook` | Storybook 정적 빌드 (`public/storybook`) |
