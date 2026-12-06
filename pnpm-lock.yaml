@@ -193,6 +193,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/asta-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.108.3(@types/react@19.3.0)(react@19.3.1)
@@ -1368,6 +1374,12 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/asta-sans@5.3.1':
+    resolution: {integrity: sha512-j+mNIiZRfsrUKJwesdpWdTTO9GR6II0jeAIr/8vMrfTjAOTeOzVMM6TRxekoSuAWQr+h1538SMjzKOufzlafHg==}
+
+  '@fontsource-variable/noto-sans@5.3.1':
+    resolution: {integrity: sha512-0gTcGz9cgdVkek5D/eg611+2tb+cksWMBU76i/FJZmBIUraTDUDJKRiyxWGneubCbOUY1aQURcNzvzMFJBvQug==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -8186,6 +8198,10 @@ snapshots:
       tabbable: 6.2.0
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/asta-sans@5.3.1': {}
+
+  '@fontsource-variable/noto-sans@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:

@@ -27,3 +27,6 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/asta-sans@5.3.1"
+  - "@fontsource-variable/noto-sans@5.3.1"
