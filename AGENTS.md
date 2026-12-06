@@ -70,7 +70,7 @@
 
 ## 7. 배포·릴리스
 
-- Cloudflare Workers(무료 요금제) Worker `ers-ryushin01`(OpenNext 어댑터 `@opennextjs/cloudflare`, 설정 `wrangler.jsonc`·`open-next.config.ts`). 병합 뒤 이 Mac에서 `pnpm run deploy`(= Storybook 빌드 → OpenNext 빌드 → `wrangler deploy`, `wrangler login` 필요)로 올립니다. 저장소 시크릿이 없어 CI 배포는 두지 않습니다. 요청당 CPU 10ms 한도가 있어 서버에서 무거운 일을 하지 않습니다. 운영 이미지는 Docker(standalone)로도 빌드합니다. (2026-12-06 Vercel 팀 일시 중지로 Vercel에서 옮김)
+- Cloudflare Workers(무료 요금제) Worker `ers-ryushin01`(OpenNext 어댑터 `@opennextjs/cloudflare`, 설정 `wrangler.jsonc`·`open-next.config.ts`). `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm run deploy`(= Storybook 빌드 → OpenNext 빌드 → `wrangler deploy`)로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뜀). 이 Mac에서도 같은 명령으로 올릴 수 있습니다(`wrangler login` 필요). 요청당 CPU 10ms 한도가 있어 서버에서 무거운 일을 하지 않습니다. 운영 이미지는 Docker(standalone)로도 빌드합니다. (2026-12-06 Vercel 팀 일시 중지로 Vercel에서 옮김)
 - 데모 모드: 기본으로 켜져 있습니다(`NEXT_PUBLIC_DEMO_MODE`를 `false`로 주지 않는 한). 로그인은 API 없이 세션에만 저장하고, API는 목업 어댑터(`src/mocks/adapter.ts`)가 응답하며, 변경은 `sessionStorage`에 남아 탭을 닫으면 초기화됩니다. 입장은 로그인 화면에서 사용자 유형(금융기관·관리자)을 고르고 **로그인**을 누릅니다.
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 행의 내용(굵은 제목 + `-` 목록).
 - 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `cERS 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
