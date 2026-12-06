@@ -11,7 +11,7 @@
 | 그림자 | `boxShadow.modal` | 모달 |
 | 애니메이션 | `animation` | `drawer`, `top`, `bottom` |
 | 공통 클래스 | 플러그인 | `._flex-center` (여러 CSS 파일에서 `@apply`로 쓰므로 플러그인으로 정의) |
-| 글꼴 | `pretendard` 패키지 | CDN 없이 로컬 서브셋 |
+| 글꼴 | `pretendard` 패키지(어드민은 영문 Noto Sans + 한글 Asta Sans, `src/styles/admin-font.css`) | CDN 없이 로컬 서브셋 |
 
 색은 `text-ers-grayscale-80`처럼 Tailwind 클래스나 `@apply`로 씁니다. 흰 배경 위 글자는 대비 4.5:1 이상이 되는 값을 씁니다(예: `secondary.yellow.70`).
 
