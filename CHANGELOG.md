@@ -2,6 +2,7 @@
 
 | 버전     | 날짜         | 내용                                                           | 비고            |
 |--------|------------|--------------------------------------------------------------|---------------|
+| v2.8.11 | 2026.12.06. | **의존성·보안 갱신**<br>- 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고), terser 5.51.3(입력 소스맵 sourcesContent 노출)으로 올림(개발 도구 경로) | N/A |
 | v2.8.10 | 2026.12.06. | **Cloudflare Workers 자동 배포**<br>- `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm run deploy`로 Worker `ers-ryushin01`에 올림. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜀<br>- 배포 문서(AGENTS·RUNBOOK·CI 문서)를 자동 배포 기준으로 고침 | N/A |
 | v2.8.9 | 2026.12.06. | **Cloudflare Workers로 배포 이전**<br>- Vercel 팀 무료 사용량 초과로 일시 중지되어 운영을 Vercel에서 Cloudflare Workers(무료)로 옮김. 새 주소 https://ers-ryushin01.ryushin01.workers.dev/<br>- `@opennextjs/cloudflare`·`wrangler` 추가(devDependency), `wrangler.jsonc`·`open-next.config.ts` 추가, `pnpm run build:worker`·`pnpm run deploy` 추가. 사용자 유형별 접근 제어(`middleware.ts`)와 데모 모드는 그대로(앱 코드 변경 없음)<br>- `vercel.json` 삭제, `NEXT_PUBLIC_SITE_URL` 기본값·테스트·문서의 옛 `*.vercel.app` 주소를 새 주소로 교체, 배포·운영 문서(README·AGENTS·RUNBOOK·CI·아키텍처) 갱신<br>- 배포는 저장소 시크릿이 없어 이 Mac에서 `wrangler deploy`로 함(CI 배포 없음) | N/A |
 | v2.8.8 | 2026.12.05. | **번들 분석과 보안 제보 안내**<br>- `@next/bundle-analyzer`(devDependency)를 `ANALYZE=true`일 때만 켜지게 `next.config.ts`에 감싸고 `pnpm run analyze` 추가(평소 빌드·번들은 그대로)<br>- `SECURITY.md` 취약점 제보를 저장소 Security 탭의 Report a vulnerability(비공개 제보)로 안내 | N/A |
