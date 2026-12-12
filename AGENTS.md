@@ -1,6 +1,6 @@
 # cERS — 에이전트 작업 안내
 
-이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `docs/ARCHITECTURE.md`, `docs/demo-mode.md`, `docs/ci-docker.md`(CI·배포), `docs/RUNBOOK.md`, `docs/INTEGRATION.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `ROADMAP.md`, `SECURITY.md`, `CHANGELOG.md`에 있습니다.
+이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md`, `docs/demo-mode.md`, `docs/ci-docker.md`(CI·배포), `docs/RUNBOOK.md`, `docs/INTEGRATION.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `ROADMAP.md`, `SECURITY.md`, `CHANGELOG.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 

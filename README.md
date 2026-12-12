@@ -107,7 +107,7 @@ pnpm run dev    # https://localhost:4000
 | `pnpm run size` / `lighthouse` | 번들 크기 예산(size-limit) / Lighthouse CI (먼저 `build` 필요) |
 | `pnpm check` | CI와 같은 검사를 한 번에 (lint → 서식 → 타입 → 커버리지 → 스토리 → 빌드 → 크기 → E2E → 시각 회귀 → Lighthouse) |
 
-전체 명령과 환경 변수는 [개발 가이드](docs/development.md)를 참고하세요.
+전체 명령과 환경 변수는 [개발 가이드](docs/DEVELOPMENT.md)를 참고하세요.
 
 **오프라인·`.env` 없이 실행:** `.env` 없이 `pnpm install` → `pnpm run dev`, 또는 `pnpm run build` → `pnpm start`만으로 데모 데이터가 나옵니다. 글꼴(Pretendard, 어드민은 Noto Sans·Asta Sans)은 패키지에서 함께 빌드하고, 외부 서비스가 필요한 주소검색(다음 우편번호)은 불러오지 못하면 예시 주소로 대체합니다. 자세한 내용은 [데모 모드 — 오프라인](docs/demo-mode.md#오프라인에서-실행)을 참고하세요.
 
@@ -137,7 +137,7 @@ src/
 
 | 문서 | 내용 |
 |---|---|
-| [개발 가이드](docs/development.md) | 전체 구조, 환경 변수, 프론트엔드 기준, import·코드 규칙, 단위·E2E 테스트 |
+| [개발 가이드](docs/DEVELOPMENT.md) | 전체 구조, 환경 변수, 프론트엔드 기준, import·코드 규칙, 단위·E2E 테스트 |
 | [데모 모드](docs/demo-mode.md) | 목업 API와 데이터 동작 |
 | [Storybook](docs/storybook.md) | 구성, 스토리 테스트, 배포, 바로 가기 버튼 |
 | [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker, Cloudflare Workers 배포 |
