@@ -114,9 +114,6 @@ export default function LoginForm({ isDesktop }: ResponsiveType) {
         });
       }
     },
-    onError: (error) => {
-      console.error(error);
-    },
   });
 
   /* 1. 로그인 input 입력 여부 체크 */
@@ -184,7 +181,8 @@ export default function LoginForm({ isDesktop }: ResponsiveType) {
         isHiddenLegend={true}
         className="_login-form"
       >
-        <div className="_login-radio-wrapper">
+        {/* 라디오 묶음에 이름을 줘 낭독기가 "사용자 유형, 라디오 그룹"으로 읽게 함 */}
+        <div className="_login-radio-wrapper" role="radiogroup" aria-label="사용자 유형">
           {AUTH_LIST.map((auth) => {
             const { id, name, value, labelText, disabled } = auth;
 

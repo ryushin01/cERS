@@ -40,7 +40,7 @@ const AD_PATH_LIST: PathListProps = {
 
 /**
  * @name Breadcrumb
- * @version 1.2.0
+ * @version 1.3.0
  * @author 류창선 <ryushin0167@gmail.com>
  */
 export default function Breadcrumb() {
@@ -53,19 +53,26 @@ export default function Breadcrumb() {
   }
 
   return (
-    <ol className="_breadcrumb">
-      {pathArray.map((path, index) => {
-        return (
-          <li key={path}>
-            <Link href={pathArray.length - 1 !== index ? `/${location}` : ""}>
-              <Image src={RightArrowIcon} alt="" width={14} height={14} />
-              <Typography kind="body-medium">
-                {isPathUnder(pathname, AD_PATH) ? AD_PATH_LIST[path] : FI_PATH_LIST[path]}
-              </Typography>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
+    // 랜드마크로 찾을 수 있게 nav로 감싸고, 마지막 항목이 지금 화면임을 aria-current로 알림(KWCAG 5.3.1·2.4.8)
+    <nav aria-label="현재 위치" className="_breadcrumb-nav">
+      <ol className="_breadcrumb">
+        {pathArray.map((path, index) => {
+          const isCurrent = pathArray.length - 1 === index;
+          return (
+            <li key={path}>
+              <Link
+                href={isCurrent ? "" : `/${location}`}
+                aria-current={isCurrent ? "page" : undefined}
+              >
+                <Image src={RightArrowIcon} alt="" width={14} height={14} />
+                <Typography kind="body-medium">
+                  {isPathUnder(pathname, AD_PATH) ? AD_PATH_LIST[path] : FI_PATH_LIST[path]}
+                </Typography>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
