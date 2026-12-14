@@ -6,11 +6,13 @@ import { useQuery } from "@tanstack/react-query";
 
 import { Button, ButtonGroup } from "@components/button";
 import { Loading, Pagination, Typography } from "@components/common";
+import CsvExportButton from "@components/common/CsvExportButton";
 import { TableHead } from "@components/common/TableCell";
 import { Form, InputField } from "@components/form";
 import { AD_REGISTRATION_DETAIL } from "@constants/path";
 import { useAdjustState, useResponsive } from "@hooks";
 import { getAuditList } from "@services/adminAudit";
+import { CsvColumn, okListResponse } from "@utils/csvUtil";
 import { getDateString, getTodayAddDays } from "@utils/dateUtil";
 
 import type { AuditLogItem } from "@types";
@@ -44,12 +46,23 @@ const periodRange = (periodIndex: number) => {
 const changeText = ({ bfrStatNm, aftStatNm }: AuditLogItem) =>
   bfrStatNm ? `${bfrStatNm} → ${aftStatNm}` : aftStatNm;
 
+/* 내보내기 열 (화면 표와 같은 순서) */
+const AUDIT_EXPORT_COLUMNS: CsvColumn<AuditLogItem>[] = [
+  { header: "일시", value: (row) => row.crtDtm },
+  { header: "처리자", value: (row) => row.crtMembNm },
+  { header: "의뢰번호", value: (row) => row.rqstNo },
+  { header: "작업", value: (row) => row.actnNm },
+  { header: "변경 내용", value: changeText },
+  { header: "사유", value: (row) => row.rsnCnts },
+];
+
 /**
  * @name Main
  * @description 관리자 감사기록: 누가 언제 어떤 의뢰를 어떻게 바꿨는지 최근 순으로 조회합니다.
  *              - 조건(기간·의뢰번호·처리자)은 검색 버튼을 눌러야 적용 (같은 조건으로 다시 누르면 다시 조회)
  *              - 업무 실패 응답은 오류로 알리고 "총 0건" 대신 실패 안내를 보여 줌
  *              - 의뢰번호는 등기관리 상세(문서·진행 이력)로 이동하는 링크
+ *              - 엑셀 내보내기는 입력 중인 값이 아니라 지금 적용된(검색을 누른) 조건의 전체 기록을 내보냄
  *              - 좁은 화면에서는 표를 가로로 움직여 봄 (스크롤 영역은 키보드로도 초점을 받음)
  */
 export default function Main() {
@@ -171,11 +184,35 @@ export default function Main() {
         </div>
       </Form>
 
-      <p role="status" className="mb-3 text-sm text-ers-grayscale-90">
-        {isError && !data
-          ? "감사기록을 불러오지 못했습니다. 검색을 눌러 다시 시도해 주세요."
-          : `총 ${total}건`}
-      </p>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p role="status" className="text-sm text-ers-grayscale-90">
+          {isError && !data
+            ? "감사기록을 불러오지 못했습니다. 검색을 눌러 다시 시도해 주세요."
+            : `총 ${total}건`}
+        </p>
+        <div className="w-[136px]">
+          {/* 화면에 적용된 조건(query) 그대로 모든 쪽을 모아 내보냄 */}
+          <CsvExportButton
+            fileTitle="감사기록"
+            columns={AUDIT_EXPORT_COLUMNS}
+            fetchPage={async (pageNum, pageSize) => {
+              const { data: exported } = okListResponse(
+                await getAuditList({
+                  ...periodRange(query.periodIndex),
+                  searchRqstNo: query.rqstNo,
+                  searchMembNm: query.membNm,
+                  pageNum,
+                  pageSize,
+                }),
+              );
+              return {
+                items: exported?.auditList ?? [],
+                totalPages: exported?.totalPages ?? 1,
+              };
+            }}
+          />
+        </div>
+      </div>
 
       {/* 좁은 화면에서는 가로로 스크롤되므로 키보드로도 초점을 받아 움직일 수 있게 함 */}
       <div
