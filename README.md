@@ -1,7 +1,7 @@
 # cERS - 전자등기 관리 시스템
 
 [![CI](https://github.com/ryushin01/cERS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/cERS/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-2.8.12-113662)
+![version](https://img.shields.io/badge/version-2.9.0-113662)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 금융기관·관리자용 부동산 전자등기 관리 웹 애플리케이션의 프론트엔드입니다. **cERS**는 **c**ore **E**lectronic **R**egistration **S**ystem의 줄임말입니다.
@@ -65,7 +65,7 @@
 | 배정관리 | 전자등기 신규 등록, 배정(법무대리인 지정)·보완요청·진행취소, 일괄 배정(여러 건에 법무대리인 한 번에), 엑셀(CSV) 내보내기 |
 | 등기관리 | 진행상태별 탭과 건수, 기간 검색, 등기관리 상세, 접수정보 등록, 등기접수증 승인·반려, 엑셀(CSV) 내보내기 |
 | 통계 | 기간(최근 1주일·1개월·3개월)·단위(일·주·월)별 의뢰·접수완료·접수반려·진행취소 건수, 반려율, 평균 처리 일수, 엑셀(CSV) 내보내기 |
-| 감사기록 | 누가 언제 어떤 의뢰의 진행상태를 바꿨는지 최근 순으로 조회(기간·의뢰번호·처리자) |
+| 감사기록 | 누가 언제 어떤 의뢰의 진행상태를 바꿨는지 최근 순으로 조회(기간·의뢰번호·처리자), 적용한 조건 그대로 엑셀(CSV) 내보내기 |
 
 관리자가 처리한 결과는 금융기관 화면에도 그대로 반영됩니다. 회원관리·공지관리·법무대리인 화면은 미구현입니다.
 
