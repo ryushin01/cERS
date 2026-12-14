@@ -33,7 +33,9 @@
 
 /* NOTE: 모바일 ~ 태블릿 해상도 */
 @media screen and (width >= 320px) and (width <= 1366px) {
-    ._breadcrumb {
+    /* 목록을 숨길 때 빈 nav 랜드마크가 남지 않게 함께 숨김 */
+    ._breadcrumb,
+    ._breadcrumb-nav {
         @apply hidden;
     }
 }

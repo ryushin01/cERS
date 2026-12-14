@@ -186,9 +186,8 @@ export default function Table({
         assignLock.unlock();
       }
     },
-    onError: (error) => {
+    onError: () => {
       assignLock.unlock();
-      console.error(error);
     },
   });
 

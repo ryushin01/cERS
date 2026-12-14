@@ -344,9 +344,8 @@ export default function CreateForm() {
         return;
       }
     },
-    onError: (error) => {
+    onError: () => {
       submitLock.unlock();
-      console.error(error);
     },
   });
 

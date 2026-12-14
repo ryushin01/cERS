@@ -312,9 +312,8 @@ export default function MobileFileUploader({
         successToFetching();
       }
     },
-    onError: (error) => {
+    onError: () => {
       setIsProcessingSubmit(false);
-      console.error(error);
     },
   });
 
@@ -327,9 +326,8 @@ export default function MobileFileUploader({
         successToFetching();
       }
     },
-    onError: (error) => {
+    onError: () => {
       setIsProcessingSubmit(false);
-      console.error(error);
     },
   });
 

@@ -96,8 +96,7 @@ export default function RegistrationCancel({
         submitLock.unlock();
       }
     },
-    onError: (error) => {
-      console.error(error);
+    onError: () => {
       submitLock.unlock();
     },
   });

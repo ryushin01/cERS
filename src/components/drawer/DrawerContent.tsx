@@ -131,9 +131,6 @@ export default function DrawerContent({
         }
       }
     },
-    onError: (error) => {
-      console.error(error);
-    },
   });
 
   /* 비밀번호 form set */

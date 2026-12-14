@@ -54,6 +54,42 @@ describe("감사기록", () => {
     expect(rows()).toHaveLength(10);
   });
 
+  it("엑셀 내보내기: 검색을 눌러 적용한 조건의 모든 쪽을 모아 CSV로 내려받는다", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Main />);
+    await waitFor(() => expect(rows()).toHaveLength(10), { timeout: 3000 });
+
+    const target = REGISTRATIONS.find((item) => item.statHistList.length >= 3)!;
+    await user.type(screen.getByLabelText("의뢰번호"), target.rqstNo);
+    await user.click(screen.getByRole("button", { name: "검색" }));
+    await waitFor(() => expect(rows()).toHaveLength(target.statHistList.length), { timeout: 3000 });
+    // 적용하지 않은 입력(처리자)은 내보내기에 쓰이지 않아야 함
+    await user.type(screen.getByLabelText("처리자"), "없는 처리자");
+
+    const blobs: Blob[] = [];
+    vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
+      blobs.push(blob as Blob);
+      return "blob:audit";
+    });
+    const download = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    await user.click(screen.getByRole("button", { name: "엑셀 내보내기" }));
+
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    expect(getAuditList).toHaveBeenLastCalledWith(
+      expect.objectContaining({ searchRqstNo: target.rqstNo, searchMembNm: "", pageSize: 100 }),
+    );
+    // jsdom의 Blob에는 text()가 없어 FileReader로 읽음
+    const text = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.readAsText(blobs[0]);
+    });
+    const lines = text.trim().split("\r\n");
+    expect(lines[0]).toContain("일시,처리자,의뢰번호,작업,변경 내용,사유");
+    expect(lines).toHaveLength(target.statHistList.length + 1);
+    expect(lines.at(-1)).toContain("의뢰 등록");
+  });
+
   it("조건은 검색 버튼을 눌러야 적용되고, 의뢰번호·처리자로 좁힌다", async () => {
     const user = userEvent.setup();
     renderWithProviders(<Main />);

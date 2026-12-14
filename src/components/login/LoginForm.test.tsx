@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Cookies from "js-cookie";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -42,7 +42,9 @@ describe("LoginForm (데모 모드)", () => {
   it("관리자를 고르면 관리자 첫 화면으로 이동한다", async () => {
     renderWithProviders(<LoginForm isDesktop />);
 
-    await userEvent.click(screen.getByRole("radio", { name: /관리자/ }));
+    // 라디오는 "사용자 유형" 묶음 안에 있어야 함
+    const group = screen.getByRole("radiogroup", { name: "사용자 유형" });
+    await userEvent.click(within(group).getByRole("radio", { name: /관리자/ }));
     await userEvent.click(screen.getByRole("button", { name: "로그인" }));
 
     expect(Cookies.get("membGbCd")).toBe("20");

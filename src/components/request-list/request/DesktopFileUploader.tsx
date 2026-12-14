@@ -63,8 +63,7 @@ export default function DesktopFileUploader({ requestNo }: requestProps) {
         handleSuccess();
       }
     },
-    onError: (error) => {
-      console.error(error);
+    onError: () => {
       setIsButtonDisabled(false);
     },
   });
@@ -79,8 +78,7 @@ export default function DesktopFileUploader({ requestNo }: requestProps) {
         handleSuccess();
       }
     },
-    onError: (error) => {
-      console.error(error);
+    onError: () => {
       setIsButtonDisabled(false);
     },
   });

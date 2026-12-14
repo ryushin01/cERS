@@ -74,7 +74,6 @@ export default function BulkAssignModal({ requestNos, onAssigned, onClose }: Bul
       }
       onAssigned(successList);
     },
-    onError: (error) => console.error(error),
   });
 
   /* 일부 실패 결과가 나오면 양식이 사라지므로 초점을 결과로 옮김 */

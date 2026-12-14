@@ -10,7 +10,8 @@ test("바로 가기를 누르면 전환 화면을 거쳐 Storybook으로 이동�
   await page.getByRole("link", { name: /Storybook 바로 가기/ }).click();
   await expect(page.locator("._storybook-transition")).toBeVisible();
 
-  await page.waitForURL(/\/storybook\/index\.html/);
+  // 도착 표시(ers-arrive)는 1.6초 뒤 사라지므로, 느린 장비에서 load를 기다리다 놓치지 않게 주소가 바뀐 직후부터 확인
+  await page.waitForURL(/\/storybook\/index\.html/, { waitUntil: "commit" });
   await expect(page.locator("html.ers-arrive")).toHaveCount(1);
 
   // 도착 후: 애니메이션이 끝나고 소개 문서와 cERS 로고가 표시됨

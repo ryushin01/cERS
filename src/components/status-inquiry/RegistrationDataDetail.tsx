@@ -47,8 +47,7 @@ export default function RegistrationDataDetail({
         afterFunc: onClose,
       });
     },
-    onError: (error) => {
-      console.error(error);
+    onError: () => {
       setIsHoldDisabled(false);
     },
   });

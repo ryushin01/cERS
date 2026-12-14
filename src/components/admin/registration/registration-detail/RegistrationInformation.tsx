@@ -83,8 +83,7 @@ export default function RegistrationInformation({
           handleSuccess();
         }
       },
-      onError: (error) => {
-        console.error(error);
+      onError: () => {
         setIsButtonDisabled(false);
       },
     });
