@@ -61,9 +61,6 @@ export default function Table({
           handleSuccess();
         }
       },
-      onError: (error) => {
-        console.error(error);
-      },
     });
 
   const handleApprovalClick = () => {

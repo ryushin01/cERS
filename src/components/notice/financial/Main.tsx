@@ -25,9 +25,6 @@ export default function Main() {
         page,
         size: isDesktop ? 10 : 5,
       }),
-    onError: (error) => {
-      console.error(error);
-    },
   });
 
   /* 2. page 또는 size 변경 시 api 재조회 */

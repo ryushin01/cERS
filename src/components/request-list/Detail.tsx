@@ -48,8 +48,7 @@ export default function Detail({
         afterFunc: onClose,
       });
     },
-    onError: (error) => {
-      console.error(error);
+    onError: () => {
       setIsHoldDisabled(false);
     },
   });

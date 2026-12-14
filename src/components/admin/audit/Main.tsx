@@ -52,6 +52,7 @@ const AUDIT_EXPORT_COLUMNS: CsvColumn<AuditLogItem>[] = [
   { header: "처리자", value: (row) => row.crtMembNm },
   { header: "의뢰번호", value: (row) => row.rqstNo },
   { header: "작업", value: (row) => row.actnNm },
+  // 화면 표와 같은 "이전 → 이후" 문구를 그대로 씀
   { header: "변경 내용", value: changeText },
   { header: "사유", value: (row) => row.rsnCnts },
 ];
@@ -196,6 +197,7 @@ export default function Main() {
             fileTitle="감사기록"
             columns={AUDIT_EXPORT_COLUMNS}
             fetchPage={async (pageNum, pageSize) => {
+              // 업무 실패 응답(code가 "00"이 아님)이면 던져서, 일부 쪽만 담긴 파일을 내려받지 않게 함
               const { data: exported } = okListResponse(
                 await getAuditList({
                   ...periodRange(query.periodIndex),

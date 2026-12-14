@@ -112,9 +112,8 @@ export default function ProcessReasonModal({
       openToast({ message: config.successMessage, position: "top" });
       router.push(AD_ASSIGN);
     },
-    onError: (error) => {
+    onError: () => {
       lock.unlock();
-      console.error(error);
     },
   });
 

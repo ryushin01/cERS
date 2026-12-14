@@ -86,9 +86,6 @@ export default function Accordion({
         URL.revokeObjectURL(fileURL); // ✅ 메모리 정리
       }
     },
-    onError: (error) => {
-      console.error("파일 다운로드 실패: ", error);
-    },
   });
 
   return (
