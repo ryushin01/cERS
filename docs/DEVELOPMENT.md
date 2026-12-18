@@ -217,6 +217,7 @@ pnpm run test:e2e
 | `e2e/target-size.spec.ts` | 조작 크기(KWCAG 6.1.3): 로그인·금융기관·관리자 전 화면(PC·모바일)에서 24px 미만인 컨트롤이 없는지. 숨긴 입력은 라벨을, 누르는 영역을 넓힌 경우는 실제로 눌리는 지점을 찍어 확인 |
 | `e2e/flow.spec.ts` | 사용자 유형을 넘나드는 업무 흐름: 보완요청, 신규 의뢰 → 배정, 보완 후 재제출, 접수 → 승인 → 금융기관 반영, 헤더 의뢰번호 검색, 현황조회·등기관리 검색 |
 | `e2e/offline.spec.ts` | 오프라인: localhost 밖 요청을 모두 막고(환경 변수 없이) 로그인·금융기관·관리자 전 화면과 Storybook이 내용과 함께 뜨는지, 외부 요청 0건, 로컬 글꼴, 접근성(axe), 주소검색이 예시 주소로 대체되어 끝까지 고를 수 있는지 |
+| `e2e/security-headers.spec.ts` | 보안 헤더: `/`·`/storybook/index.html` 응답에 헤더 6개(`X-Frame-Options: SAMEORIGIN`)가 있고 `x-powered-by`가 없는지, 로그인 화면과 Storybook을 열 때 CSP 위반이 0건인지 |
 | `e2e/storybook.spec.ts` | Storybook 바로 가기 전환·도착 애니메이션, 뒤로 가기, 로그인 상태 접근, 동작 줄이기 설정 |
 
 - 화면을 추가하면 `e2e/helpers.ts`의 `PAGES`에 경로를 추가합니다.
