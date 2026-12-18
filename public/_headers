@@ -1,0 +1,9 @@
+# Cloudflare Workers 정적 자산(/storybook, /_next/static, 아이콘 등)에 붙는 보안 헤더.
+# 값은 src/constants/security-headers.ts와 같게 둡니다(단위 시험이 확인).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' t1.daumcdn.net t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' postcode.map.kakao.com postcode.map.daum.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
