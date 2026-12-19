@@ -23,5 +23,6 @@ cERS는 백엔드 없이 목업 API로 동작하는 포트폴리오 프로젝트
 - 외부 이미지: `axiosAssetInstance`는 인증 인터셉터가 없어 외부 이미지 주소에 토큰이 실리지 않습니다.
 - CSV 내보내기: `=`·`+`·`-`·`@`·탭·CR·LF로 시작하는 값 앞에 `'`를 붙여 수식 주입을 막습니다.
 - HTML 직접 삽입(`dangerouslySetInnerHTML`)은 쓰지 않습니다.
+- 보안 헤더: 모든 응답에 CSP·HSTS·`X-Content-Type-Options`·`Referrer-Policy`·`X-Frame-Options: SAMEORIGIN`·`Permissions-Policy`를 싣고 `x-powered-by`는 끕니다. 값은 `src/constants/security-headers.ts`에 두고, Workers 정적 자산은 Next를 거치지 않으므로 `public/_headers`에 같은 값을 둡니다(값을 바꾸면 두 곳을 함께 고치며 단위 시험이 확인). CSP는 정적 렌더링을 지키려고 nonce 없이 `'unsafe-inline'`을 쓰고, 밖으로는 다음·카카오 우편번호 출처만 허용합니다. 실제 API 모드(`NEXT_PUBLIC_DEMO_MODE=false`)에서는 빌드 때 `NEXT_PUBLIC_API_URI`의 출처를 `connect-src`·`img-src`에 더합니다.
 - 의존성: Dependabot이 같은 메이저 안의 패치·마이너만 제안하고(출시 14일 지난 버전만), 보안 경고는 `pnpm-workspace.yaml`의 `overrides`로 고쳐진 하위 버전을 강제합니다. 설정은 `docs/ci-docker.md`에 있습니다.
 - 기능 제한: 새 외부 스크립트·CDN을 쓰지 않습니다(오프라인 E2E `e2e/offline.spec.ts`가 localhost 밖 요청을 막고 확인).
