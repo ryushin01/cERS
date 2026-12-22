@@ -32,10 +32,11 @@ FSD가 아니라 역할별 폴더입니다(그대로 유지).
 ## 데이터 흐름
 
 1. 화면은 TanStack Query(`useQuery`, `useMutation`)로 `src/services`의 함수를 부릅니다.
-2. 서비스 함수는 `axiosBasicInstance`로 요청합니다. 요청 인터셉터가 `sessionStorage`의 토큰을 `Authorization: Bearer`로 붙입니다.
-3. 데모 모드면 어댑터가 `src/mocks`의 데이터로 응답하고, 아니면 `NEXT_PUBLIC_APP_URI`(관리자 API는 `NEXT_PUBLIC_ADMIN_URI`) 서버로 갑니다.
-4. HTTP 오류는 `ApiError`(메시지 `[ERR-상태코드] …`)로 바뀌어 reject되고, `Provider`의 QueryCache·MutationCache `onError`가 토스트로 보여 줍니다. 401이면 쿠키를 지우고 로그인 화면으로 이동합니다.
-5. 업무 실패(HTTP 200 + `code`가 `"00"`이 아님)는 각 화면이 `msg`로 처리합니다.
+2. 서비스 함수는 `axiosBasicInstance`(`src/services/index.ts`)로 요청합니다. 요청 인터셉터가 `sessionStorage`의 토큰을 `Authorization: Bearer`로 붙입니다. 화면에 이미 있는 이미지 주소(data:·blob:·외부 주소)는 토큰·목업 어댑터를 붙이지 않은 `axiosAssetInstance`로 받습니다.
+3. 데모 모드면 어댑터가 `src/mocks`의 데이터로 응답하고, 아니면 `NEXT_PUBLIC_APP_URI` 서버로 갑니다.
+4. 관리자 배정 API(`services/adminAssign.ts`)는 요청마다 `baseURL`을 `NEXT_PUBLIC_ADMIN_URI`로 바꿉니다.
+5. HTTP 오류는 `ApiError`(메시지 `[ERR-상태코드] …`)로 바뀌어 reject되고, `Provider`의 QueryCache·MutationCache `onError`가 토스트로 보여 줍니다. 401이면 쿠키를 지우고 로그인 화면으로 이동합니다.
+6. 업무 실패(HTTP 200 + `code`가 `"00"`이 아님)는 각 화면이 `msg`로 처리합니다.
 
 ## 상태 관리
 

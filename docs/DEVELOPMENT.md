@@ -28,7 +28,7 @@ pnpm run dev
 
 > Next.js 15는 Node.js 18.18 이상, Storybook 10은 Node.js 20.19 이상이 필요합니다. 저장소 기준인 Node.js 22를 사용하세요.
 
-> cERS는 레거시 시스템이라 Next.js 15(`src/middleware.ts`)에 머뭅니다. Next.js 16(`proxy.ts`)으로 올리지 않고 15 계열의 보안 패치만 받습니다(`CLAUDE.md`).
+> cERS는 레거시 시스템이라 Next.js 15(`src/middleware.ts`)에 머뭅니다. Next.js 16(`proxy.ts`)으로 올리지 않고 15 계열의 보안 패치만 받습니다(`AGENTS.md` 8절).
 
 ## 주요 스크립트
 
@@ -58,7 +58,7 @@ pnpm run dev
 ```
 📦 project
 ├── 🗂️ .husky                                 // 커밋 전 검사 훅 (pre-commit)
-├── 🗂️ .github/workflows                      // CI (lint·타입 검사·테스트·빌드, Docker 이미지 빌드)
+├── 🗂️ .github/workflows                      // CI(ci.yml: pnpm check·Docker 이미지), 배포(deploy.yml: Cloudflare Workers)
 ├── 🗂️ .storybook                             // Storybook 설정 (main, preview, 도착 애니메이션)
 ├── 🗂️ docker                                 // 개발·운영 Dockerfile, docker-compose
 ├── 🗂️ e2e                                    // E2E 테스트 (실제 화면의 레이아웃·접근성·Storybook 흐름)
@@ -104,7 +104,8 @@ pnpm run dev
 │ ├── 🗂️ stores                               // 전역 상태 관리 대상인 state (jotai)
 │ ├── 🗂️ stories                              // 스토리 공통 도우미
 │ ├── 🗂️ styles                               // 전역 및 모듈화된 스타일 파일
-│ ├── 🗂️ types                                // 공용 타입 (common, file, home, assign)
+│ ├── 🗂️ test                                 // 화면 통합 테스트 도우미(renderWithProviders)
+│ ├── 🗂️ types                                // 공용 타입 (common, file, home, assign, audit, statistics)
 │ ├── 🗂️ utils                                // 공통 유틸리티 함수
 │ └── 📄 middleware.ts                        // 사용자 유형(membGbCd)별 접근 경로 제어
 │
@@ -149,7 +150,7 @@ pnpm run dev
 
 - import 순서는 ESLint 규칙(`eslint-plugin-simple-import-sort`)으로 정렬합니다. 순서는 `react` → `next` → 외부 패키지 → 내부 alias(`@components`, `@hooks` 등) → 상대 경로 → `import type` → CSS 순이고, 그룹 사이에는 빈 줄을 하나 둡니다.
 - `tsconfig.json`에 alias를 추가하면 `eslint.config.mjs`의 `INTERNAL_ALIASES`에도 추가합니다. 그래야 외부 scoped 패키지(`@tanstack/...`)와 구분됩니다.
-- 커밋할 때 husky의 pre-commit 훅이 스테이징된 파일에 `eslint --fix`와 `prettier --write`(lint-staged)를 실행하고, 이어서 프로젝트 전체 타입 검사와 단위 테스트를 실행합니다. 훅은 `pnpm install` 시 자동으로 등록됩니다.
+- 커밋할 때 husky의 pre-commit 훅이 스테이징된 파일에 `eslint --fix`·`prettier --write`(CSS는 `stylelint --fix`·`prettier --write`, lint-staged)를 실행하고, 이어서 프로젝트 전체 타입 검사와 단위 테스트를 실행합니다. 훅은 `pnpm install` 시 자동으로 등록됩니다.
 - 코드 서식은 저장소의 Prettier 설정(`.prettierrc.json`)을 따릅니다: 큰따옴표, 세미콜론, 한 줄 100자, CSS는 4칸 들여쓰기. 문서(`*.md`)와 빌드 결과물은 제외합니다(`.prettierignore`).
 
 ### 코드 규칙
@@ -217,6 +218,9 @@ pnpm run test:e2e
 | `e2e/target-size.spec.ts` | 조작 크기(KWCAG 6.1.3): 로그인·금융기관·관리자 전 화면(PC·모바일)에서 24px 미만인 컨트롤이 없는지. 숨긴 입력은 라벨을, 누르는 영역을 넓힌 경우는 실제로 눌리는 지점을 찍어 확인 |
 | `e2e/flow.spec.ts` | 사용자 유형을 넘나드는 업무 흐름: 보완요청, 신규 의뢰 → 배정, 보완 후 재제출, 접수 → 승인 → 금융기관 반영, 헤더 의뢰번호 검색, 현황조회·등기관리 검색 |
 | `e2e/offline.spec.ts` | 오프라인: localhost 밖 요청을 모두 막고(환경 변수 없이) 로그인·금융기관·관리자 전 화면과 Storybook이 내용과 함께 뜨는지, 외부 요청 0건, 로컬 글꼴, 접근성(axe), 주소검색이 예시 주소로 대체되어 끝까지 고를 수 있는지 |
+| `e2e/security-headers-qa.spec.ts` | 보안 헤더 보강 점검: HSTS `max-age`, 정적 자산(`/_next/static`·`/storybook`)에도 헤더, 금융기관·관리자 모든 화면과 Storybook Docs에서 CSP 위반 0건 |
+| `e2e/metadata.spec.ts` | 아이콘·공유 미리보기 링크가 실제 그림을 가리키는지, `robots.txt`·`sitemap.xml`이 공개 화면만 안내하는지, 화면별 제목·설명·색인 설정 |
+| `e2e/visual.spec.ts` | 시각 회귀(`pnpm test:visual`, Linux Docker): 주요 화면을 기준 이미지(`e2e/__screenshots__/`)와 비교하고 axe 위반 확인 |
 | `e2e/security-headers.spec.ts` | 보안 헤더: `/`·`/storybook/index.html` 응답에 헤더 6개(`X-Frame-Options: SAMEORIGIN`)가 있고 `x-powered-by`가 없는지, 로그인 화면과 Storybook을 열 때 CSP 위반이 0건인지 |
 | `e2e/storybook.spec.ts` | Storybook 바로 가기 전환·도착 애니메이션, 뒤로 가기, 로그인 상태 접근, 동작 줄이기 설정 |
 
