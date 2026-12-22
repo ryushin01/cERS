@@ -56,7 +56,7 @@ jobs:
           nohup docker pull -q "mcr.microsoft.com/playwright:v${version}-noble" > /tmp/playwright-pull.log 2>&1 &
 
       # pnpm 버전은 package.json의 packageManager를 따름
-      - uses: pnpm/action-setup@v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
 
       # Node 버전은 .nvmrc를 따름 (Docker 이미지와 같은 Node 22). pnpm 저장소 캐시
       - uses: actions/setup-node@v7
