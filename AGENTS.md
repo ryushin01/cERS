@@ -10,7 +10,7 @@
 
 ## 2. 기술 스택과 구조
 
-- Next.js 15(App Router, 레거시 유지), React 19, TypeScript 5.7, TanStack Query 5, jotai, axios, js-cookie, Tailwind CSS 3, antd(파일 업로드), swiper, react-datepicker, react-daum-postcode(주소검색), Pretendard(`pretendard` 패키지, CDN 없음), Storybook 10
+- Next.js 15(App Router, 레거시 유지), React 19, TypeScript 5.7, TanStack Query 5, jotai, axios, js-cookie, Tailwind CSS 3, antd(파일 업로드), swiper, react-datepicker, react-daum-postcode(주소검색), Pretendard(`pretendard` 패키지, CDN 없음, 어드민은 영문 Noto Sans·한글 Asta Sans `@fontsource-variable` 패키지), Storybook 10
 - 구조(FSD 아님, 그대로 유지): `src/app`(라우트: `admin`, `financial`, `lawyer`), `components`(화면별·공통, 옆에 `*.stories.tsx`), `constants`, `hooks`, `mocks`(데모 목업 데이터·axios 어댑터), `services`(공통 axios 인스턴스), `stores`(jotai), `styles`, `types`, `utils`, `middleware.ts`(사용자 유형별 접근 경로 제어)
 - 단위 테스트(`*.test.ts(x)`)와 스토리는 대상 파일과 같은 폴더에 둡니다. FSD는 새 프로젝트의 기준이며 cERS 코드는 옮기지 않습니다.
 
