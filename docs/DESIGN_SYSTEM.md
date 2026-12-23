@@ -6,7 +6,7 @@
 
 | 구분 | 위치 | 내용 |
 | :--- | :--- | :--- |
-| 색상 | `colors.ers` | `main`(`#113662` 계열 0~100), `grayscale`(0~100), `secondary`의 `bluegray`·`yellow`·`red` |
+| 색상 | `colors.ers` | `main`(`#113662` 계열 0\~100), `grayscale`(0\~100), `secondary`의 `bluegray`·`yellow`·`red` |
 | 레이어(z-index) | `zIndex` | 1 푸터, 10 GNB·모달 배경·카메라 배경, 100 헤더·포털·모달·카메라, 1000 툴팁·토스트, 10000 로딩·스피너 배경 |
 | 그림자 | `boxShadow.modal` | 모달 |
 | 애니메이션 | `animation` | `drawer`, `top`, `bottom` |
