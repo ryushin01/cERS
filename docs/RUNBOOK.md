@@ -30,7 +30,7 @@ curl -sL -o /dev/null -w "%{http_code}\n" https://ers-ryushin01.ryushin01.worker
 
 ## 롤백
 
-1. 직전 정상 버전으로 되돌립니다: `npx wrangler rollback --name ers-ryushin01`(가장 빠름).
+1. 정상 버전으로 되돌립니다: `npx wrangler rollback <버전 ID> --name ers-ryushin01`(가장 빠름). 버전 고르기와 확인할 것은 [배포 문서](DEPLOYMENT.md#되돌리는-방법)에 있습니다.
 2. 소스는 문제의 PR을 되돌리는 PR로 고칩니다(`main`에 직접 푸시하지 않음). 되돌릴 때는 `git revert -m 1 <병합 커밋>`으로 브랜치를 만들어 PR로 올립니다.
 3. Docker로 운영 중이면 직전 태그로 이미지를 다시 빌드합니다(`docs/ci-docker.md`).
 

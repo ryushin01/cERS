@@ -126,7 +126,8 @@ src/
 | [Storybook](docs/storybook.md) | 구성, 스토리 테스트, 배포, 바로 가기 버튼 |
 | [백엔드에 필요한 API](docs/backend-api.md) | 일괄 배정·감사기록·통계·내보내기 등 추가 기능이 쓰는 API 계약(요청·응답·서버 규칙) |
 | [연동 가이드](docs/INTEGRATION.md) | 백엔드 API·인증·오류 처리, 외부 스크립트 |
-| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker, Cloudflare Workers 배포 |
+| [배포](docs/DEPLOYMENT.md) | Cloudflare Workers 배포, 되돌리는 방법 |
+| [CI · Docker](docs/ci-docker.md) | GitHub Actions, Dependabot, Docker |
 | [운영 매뉴얼](docs/RUNBOOK.md) | 배포 확인, 롤백, 자주 겪는 문제 |
 | [데모 모드](docs/demo-mode.md) | 목업 API와 데이터 동작 |
 | [기술 결정 기록](docs/adr/001-nextjs-15-app-router.md) | Next.js 15 유지 결정 |

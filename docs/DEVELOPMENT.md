@@ -24,7 +24,7 @@ pnpm run dev               # https://localhost:4000
 | `pnpm run dev` | 개발 서버 (HTTPS, 4000번 포트, 로컬 인증서 자동 생성) |
 | `pnpm run build` / `build:app` | Storybook 빌드(`public/storybook`) 후 프로덕션 빌드(`output: "standalone"`) / Storybook 없이 앱만 |
 | `pnpm run start` | 빌드 결과물 실행 |
-| `pnpm run build:worker` / `deploy` | OpenNext로 Worker 빌드(`.open-next/`) / 빌드 후 Cloudflare Workers에 배포([CI · Docker](ci-docker.md#cloudflare-workers-데모)) |
+| `pnpm run build:worker` / `deploy` | OpenNext로 Worker 빌드(`.open-next/`) / 빌드 후 Cloudflare Workers에 배포([배포](DEPLOYMENT.md)) |
 | `pnpm run analyze` | `ANALYZE=true`로 앱을 빌드해 번들 보고서(`.next/analyze/*.html`)를 만듦. 평소 빌드에는 영향 없음 |
 | `pnpm run storybook` / `build-storybook` | Storybook 개발 서버(`http://localhost:6006`) / 정적 빌드(`public/storybook`) |
 | `pnpm run lint` / `lint:css` / `lint:fix` | ESLint(경고 0) + Stylelint / Stylelint만 / 자동 수정(import 순서 정렬 포함) |
