@@ -18,7 +18,6 @@
 - [시작하기](#시작하기)
 - [프로젝트 구조](#프로젝트-구조)
 - [문서](#문서)
-- [웹 폰트](#웹-폰트)
 - [출처](#출처)
 
 ## 핵심 화면
@@ -49,25 +48,10 @@
 
 ## 주요 기능
 
-**금융기관**
+- **금융기관**: 홈(오늘 실행·진행중·접수완료 통계, 실시간 등기현황, 공지사항) · 의뢰목록(상태별 탭, 보완필요 사유, 전자등기 의뢰·수정) · 현황조회(검색, 등기자료·등기접수증 크게 보기, 엑셀(CSV) 내보내기) · 공지사항
+- **관리자**: 배정관리(신규 등록, 배정·보완요청·진행취소, 일괄 배정) · 등기관리(접수정보 등록, 등기접수증 승인·반려) · 통계(기간·단위별 건수, 반려율, 평균 처리 일수) · 감사기록(진행상태 변경 이력). 목록과 표는 모두 엑셀(CSV)로 내보냅니다.
 
-| 메뉴 | 내용 |
-|---|---|
-| 홈 | 오늘 실행·진행중·접수완료 통계, 실시간 등기현황, 공지사항 |
-| 의뢰목록 | 미배정 / 배정완료 / 진행보류 / 진행취소 탭, 보완필요 사유 팝업, 전자등기 의뢰(파일 업로드)·수정 |
-| 현황조회 | 의뢰번호·진행상태·접수번호·채무자·기간 검색, 등기자료·등기접수증 팝업(크게 보기: 확대·회전·쪽 이동), 엑셀(CSV) 내보내기 |
-| 공지사항 | 목록, 긴급 공지 표시, 첨부파일 다운로드 |
-
-**관리자**
-
-| 메뉴 | 내용 |
-|---|---|
-| 배정관리 | 전자등기 신규 등록, 배정(법무대리인 지정)·보완요청·진행취소, 일괄 배정(여러 건에 법무대리인 한 번에), 엑셀(CSV) 내보내기 |
-| 등기관리 | 진행상태별 탭과 건수, 기간 검색, 등기관리 상세, 접수정보 등록, 등기접수증 승인·반려, 엑셀(CSV) 내보내기 |
-| 통계 | 기간(최근 1주일·1개월·3개월)·단위(일·주·월)별 의뢰·접수완료·접수반려·진행취소 건수, 반려율, 평균 처리 일수, 엑셀(CSV) 내보내기 |
-| 감사기록 | 누가 언제 어떤 의뢰의 진행상태를 바꿨는지 최근 순으로 조회(기간·의뢰번호·처리자), 적용한 조건 그대로 엑셀(CSV) 내보내기 |
-
-관리자가 처리한 결과는 금융기관 화면에도 그대로 반영됩니다. 회원관리·공지관리·법무대리인 화면은 미구현입니다.
+관리자가 처리한 결과는 금융기관 화면에도 그대로 반영됩니다. 회원관리·공지관리·법무대리인 화면은 미구현입니다. 메뉴별 자세한 내용은 [데모 모드 — 둘러보기](docs/demo-mode.md#둘러보기)에 있습니다.
 
 ## 기술 스택
 
@@ -99,18 +83,14 @@ pnpm run dev    # https://localhost:4000
 |---|---|
 | `pnpm run build` | Storybook을 포함한 프로덕션 빌드 |
 | `pnpm run storybook` | Storybook 개발 서버 (`http://localhost:6006`) |
-| `pnpm run lint` / `typecheck` | ESLint / 타입 검사 |
-| `pnpm test` | 단위·통합 테스트 |
-| `pnpm run test:storybook` | 모든 스토리 렌더링과 접근성 검사 |
+| `pnpm run lint` / `typecheck` | ESLint·Stylelint / 타입 검사 |
+| `pnpm test` / `test:storybook` | 단위·통합 테스트 / 모든 스토리 렌더링과 접근성 검사 |
 | `pnpm run test:e2e` | 프로덕션 빌드의 실제 화면 검사 (먼저 `build` 필요) |
-| `pnpm run test:coverage` | 단위 테스트 커버리지(v8). 로직 계층 80%, 전체는 기준선 아래로 내려가면 실패 |
-| `pnpm run test:visual` | 주요 화면 시각 회귀 + axe (Playwright Docker 이미지 안에서 실행, Docker 필요) |
-| `pnpm run size` / `lighthouse` | 번들 크기 예산(size-limit) / Lighthouse CI (먼저 `build` 필요) |
-| `pnpm check` | CI와 같은 검사를 한 번에 (lint → 서식 → 타입 → 커버리지 → 스토리 → 빌드 → 크기 → E2E → 시각 회귀 → Lighthouse) |
+| `pnpm check` | CI와 같은 검사를 한 번에 (lint → 서식 → 타입 → 커버리지 → 스토리 → 빌드 → 크기 → E2E → 시각 회귀(Docker 필요) → Lighthouse) |
 
-전체 명령과 환경 변수는 [개발 가이드](docs/DEVELOPMENT.md)를 참고하세요.
+전체 명령과 환경 변수는 [개발 가이드](docs/DEVELOPMENT.md), 커버리지·번들·Lighthouse 기준은 [CI · Docker](docs/ci-docker.md#기준예산)에 있습니다.
 
-**오프라인·`.env` 없이 실행:** `.env` 없이 `pnpm install` → `pnpm run dev`, 또는 `pnpm run build` → `pnpm start`만으로 데모 데이터가 나옵니다. 글꼴(Pretendard, 어드민은 Noto Sans·Asta Sans)은 패키지에서 함께 빌드하고, 외부 서비스가 필요한 주소검색(다음 우편번호)은 불러오지 못하면 예시 주소로 대체합니다. 자세한 내용은 [데모 모드 — 오프라인](docs/demo-mode.md#오프라인에서-실행)을 참고하세요.
+**오프라인·`.env` 없이 실행:** `pnpm install` → `pnpm run dev`(또는 `pnpm run build` → `pnpm start`)만으로 데모 데이터가 나옵니다. 글꼴은 패키지에서 함께 빌드하고, 주소검색(다음 우편번호)은 불러오지 못하면 예시 주소로 대체합니다([데모 모드 — 오프라인](docs/demo-mode.md#오프라인에서-실행)).
 
 ## 프로젝트 구조
 
@@ -153,20 +133,12 @@ src/
 | [로드맵](ROADMAP.md) · [보안 정책](SECURITY.md) | 진행 현황, 취약점 제보와 보안 기준 |
 | [버전 기록](CHANGELOG.md) | 버전별 변경 내용 |
 
-## 웹 폰트
-
-| 글꼴 | 쓰는 곳 |
-|---|---|
-| Pretendard | 기본 글꼴(어드민 밖 화면) |
-| Noto Sans | 어드민 영문·숫자 |
-| Asta Sans | 어드민 한글 |
-
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 글꼴은 패키지에서 함께 빌드해 같은 사이트에서 제공합니다.
-
 ## 출처
+
+글꼴은 패키지에서 함께 빌드해 같은 사이트에서 제공합니다(CDN 없음). 기본 글꼴은 Pretendard이고 어드민 화면만 Noto Sans·Asta Sans를 씁니다.
 
 | 자료 | 저작자 | 사용 허락 | 원본 |
 |---|---|---|---|
-| Pretendard 글꼴 | 길형진(orioncactus) | SIL OFL 1.1 | [orioncactus/pretendard](https://github.com/orioncactus/pretendard) |
+| Pretendard 글꼴(기본, 어드민 밖 화면) | 길형진(orioncactus) | SIL OFL 1.1 | [orioncactus/pretendard](https://github.com/orioncactus/pretendard) |
 | Noto Sans 글꼴(어드민 영문·숫자) | The Noto Project Authors | SIL OFL 1.1 | [@fontsource-variable/noto-sans](https://fontsource.org/fonts/noto-sans) |
 | Asta Sans 글꼴(어드민 한글) | 42dot | SIL OFL 1.1 | [42dot/Asta-Sans](https://github.com/42dot/Asta-Sans) |

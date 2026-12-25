@@ -1,16 +1,13 @@
 # Storybook
 
-`src`의 **모든 컴포넌트(111개)와 404 화면에 스토리**가 있습니다. 스토리 파일은 대상 파일 옆에 `*.stories.tsx`로 둡니다. 예: `src/components/button/Button.tsx` → `src/components/button/Button.stories.tsx`
+`src`의 **모든 컴포넌트(스토리 파일 118개)와 오류·404 화면에 스토리**가 있습니다(스토리 273개). 스토리 파일은 대상 파일 옆에 `*.stories.tsx`로 둡니다. 예: `src/components/button/Button.tsx` → `src/components/button/Button.stories.tsx`
 
 ```bash
-// 개발 서버 (http://localhost:6006)
-pnpm run storybook
-
-// 정적 빌드 (public/storybook)
-pnpm run build-storybook
+pnpm run storybook         # 개발 서버 (http://localhost:6006)
+pnpm run build-storybook   # 정적 빌드 (public/storybook)
 ```
 
-### 구성
+## 구성
 
 사이드바는 `Foundations → Components → Patterns → Pages` 순서로, 작은 부품에서 조립된 화면으로 이어집니다. Carbon·Atlassian·KRDS 등의 구조를 참고했고, Atomic Design의 조립 순서는 이름 대신 정렬로 반영했습니다.
 
@@ -31,14 +28,14 @@ pnpm run build-storybook
 - 데이터를 props로 받는 컴포넌트는 스토리의 `loaders`에서 앱과 같은 services 함수로 목업 데이터를 받아 전달합니다.
 - 화면 크기별 차이는 툴바의 Viewport(Mobile 375 / Tablet 1024 / Desktop 1440)로 확인합니다.
 
-### 스토리 테스트 (접근성 검사 포함)
+## 스토리 테스트 (접근성 검사 포함)
 
 - `@storybook/addon-vitest`로 **모든 스토리가 그대로 테스트**가 됩니다. `pnpm run test:storybook`을 실행하면 Vitest 브라우저 모드(Playwright Chromium)에서 스토리를 하나씩 렌더링하고, 렌더링 오류·`play` 함수·접근성 위반(axe)을 검사합니다. Storybook 화면의 테스트 위젯에서도 실행할 수 있습니다.
 - 접근성 위반은 경고가 아니라 **실패**로 처리합니다(`.storybook/preview.tsx`의 `a11y: { test: "error" }`). 새 컴포넌트나 색상을 추가할 때 명암 대비(4.5:1)·라벨·ARIA 역할이 맞지 않으면 CI에서 막힙니다.
 - 설정: `vitest.config.mts`의 `storybook` 프로젝트, `.storybook/vitest.setup.ts`
 - 커밋 전 검사에서는 빠른 단위 테스트(`unit` 프로젝트)만 실행하고, 스토리 테스트는 CI에서 실행합니다.
 
-### 배포와 바로 가기 버튼
+## 배포와 바로 가기 버튼
 
 - `pnpm run build`가 Storybook을 `public/storybook`에 먼저 빌드하므로, **앱을 배포하면 Storybook도 같은 주소의 `/storybook`으로 함께 배포**됩니다. (Docker 이미지·CI 빌드 포함)
   - `/storybook`으로 들어오면 `/storybook/index.html`로 이동합니다(`next.config.ts`). 로그인 여부와 상관없이 볼 수 있도록 미들웨어에서 제외합니다.
