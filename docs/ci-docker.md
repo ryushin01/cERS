@@ -62,7 +62,7 @@ pnpm run deploy        # Storybook 빌드 → OpenNext 빌드 → wrangler deplo
 pnpm run build:worker  # 배포 없이 빌드만(.open-next/)
 ```
 
-- `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 배포합니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜁니다. 다시 올리려면 Actions에서 Deploy를 수동 실행합니다.
+- `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 배포합니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 경고와 실행 요약("배포하지 않음")을 남기고 건너뜁니다. 다시 올리려면 Actions에서 Deploy를 `main`으로 수동 실행합니다(다른 브랜치를 고르면 배포 작업이 건너뛰어집니다).
 - 무료 요금제 한도: 하루 10만 요청, 요청당 CPU 10ms, 메모리 128MB. 넘으면 오류(1102 등)로 실패하며 자동 과금은 없습니다.
 - 옛 운영(Vercel 프로젝트 `ers`)은 팀 일시 중지로 2026-12-06에 이쪽으로 옮겼습니다.
 
