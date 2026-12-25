@@ -8,7 +8,7 @@
 | :--- | :--- |
 | 운영 데모 | `https://ers-ryushin01.ryushin01.workers.dev/` (로그인 화면에서 사용자 유형을 고르고 **로그인**) |
 | Storybook | `https://ers-ryushin01.ryushin01.workers.dev/storybook/index.html` |
-| 배포 | Cloudflare Worker `ers-ryushin01` (병합하면 Deploy 워크플로가 `pnpm run deploy`, 설정은 `wrangler.jsonc`). 실행 결과는 `gh run list -w deploy.yml`, 경고 "배포하지 않음"이 있으면 시크릿이 없어 건너뛴 것 |
+| 배포 | Cloudflare Worker `ers-ryushin01` (병합하면 Deploy 워크플로가 `pnpm run deploy`, 설정은 `wrangler.jsonc`). 실행 결과는 `gh run list -w deploy.yml`, "시크릿 확인"에서 실패했으면 오류에 적힌 시크릿이 없는 것 |
 | CI | GitHub Actions `ci.yml` (`gh run list`) |
 
 ## 장애 등급

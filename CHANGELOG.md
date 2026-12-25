@@ -2,6 +2,7 @@
 
 | 버전     | 날짜         | 내용                                                           | 비고            |
 |--------|------------|--------------------------------------------------------------|---------------|
+| v2.9.6 | 2026.12.25. | **배포 시크릿 확인 강화**<br>- `main` 배포 작업에서 Cloudflare 시크릿(`CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`)이 없으면 경고만 하고 초록색으로 끝나던 것을, 없는 이름을 알리며 실패하게 함<br>- GitHub `production` 환경을 `main` 브랜치에서만 쓸 수 있게 함(저장소 설정) | N/A |
 | v2.9.5 | 2026.12.25. | **하위 의존성 갱신**<br>- Tailwind CSS(`postcss-nested`)가 쓰는 하위 의존성 `postcss-selector-parser` 6.1.5 → 6.1.6(오버라이드 범위 `^6.1.5` 안의 수 버전, 잠금 파일만 바뀜). 6.1.6이 `cssesc`를 쓰지 않아 잠금 파일에서 `cssesc` 3.0.0이 빠짐 | Dependabot #85를 ryushin01 커밋으로 다시 만듦 |
 | v2.9.4 | 2026.12.25. | **배포 워크플로 보강**<br>- 수동 실행(`workflow_dispatch`)으로 `main`이 아닌 브랜치를 골라도 운영 Worker에 올라가지 않게, 배포 작업을 `main`에서만 실행(`if: github.ref == 'refs/heads/main'`)<br>- Cloudflare 시크릿이 없어 배포를 건너뛴 실행은 경고(`::warning`)와 실행 요약에 "배포하지 않음"을 남겨 배포된 실행과 구분되게 함(건너뛰는 동작은 그대로) | 2026-12-24 감사 반영 |
 | v2.9.3 | 2026.12.23. | **의존성 정리**<br>- 운영: `@tanstack/react-query`·`react-query-devtools` 5.108.6, `axios` 1.22.0<br>- 개발·시험: Storybook 10.6.10(`storybook`·`addon-a11y`·`addon-docs`·`addon-vitest`·`nextjs-vite`), Playwright 1.65.2(`@playwright/test`·`playwright`), `@axe-core/playwright` 4.14.1, `@testing-library/user-event` 14.6.14, `@types/node` 22.20.7, `@types/react` 19.3.3, `fast-check` 4.11.0, `postcss` 8.5.34, `prettier` 3.10.2, `wrangler` 4.171.1<br>- CI: `pnpm/action-setup` 6.1.1 | Dependabot #59·#67·#76을 ryushin01 커밋으로 다시 만듦 |
