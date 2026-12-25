@@ -12,7 +12,7 @@
 
 Next.js 앱을 `@opennextjs/cloudflare`(OpenNext)로 올리고, 사용자 유형별 접근 제어(`src/middleware.ts`)도 그대로 Worker에서 실행됩니다. 설정은 `wrangler.jsonc`와 `open-next.config.ts`이고, 데모 모드가 기본이라 환경 변수·비밀값은 필요 없습니다. 서버·DB가 없어 되돌릴 데이터도 없습니다.
 
-- 시크릿이 없으면 경고와 실행 요약("배포하지 않음")을 남기고 건너뜁니다.
+- 시크릿이 없으면 무엇이 없는지 알리고 실패합니다. GitHub `production` 환경은 `main`에서만 쓸 수 있습니다.
 - 무료 요금제 한도: 하루 10만 요청, 요청당 CPU 10ms, 메모리 128MB. 넘으면 오류(1102 등)로 실패하며 자동 과금은 없습니다.
 - 옛 운영(Vercel 프로젝트 `ers`)은 팀 일시 중지로 2026-12-06에 이쪽으로 옮겼습니다.
 - Docker 이미지로 운영하는 방법은 [CI · Docker](ci-docker.md#docker)에 있습니다.
