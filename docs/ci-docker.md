@@ -7,8 +7,8 @@
 | 작업 | 내용 |
 |---|---|
 | Changed files | PR에서 바뀐 파일이 문서(`*.md`, `docs/`)뿐이면 아래 두 작업을 건너뜁니다(건너뛴 작업은 필수 검사에서 통과로 처리). |
-| Lint · Typecheck · Test · Storybook test · Build · E2E | `.nvmrc`의 Node 22와 `packageManager`의 pnpm으로 `pnpm check`를 실행합니다(lint → 서식 → 타입 → 커버리지 → 스토리 테스트 → 빌드 → 번들 크기 → E2E → 시각 회귀 → Lighthouse). 커버리지 표와 Lighthouse 점수 표는 실행 요약에 남고, 빌드는 한 번만 해 뒤 검사가 재사용합니다. 실패하면 보고서·스크린샷·커버리지·Lighthouse 결과를 3일 보관합니다. main 보호의 필수 검사는 이 작업 하나입니다. |
-| Docker image (production) | 운영용 Dockerfile로 이미지를 빌드하고, 컨테이너를 실행해 3000번 포트의 앱과 `/storybook/index.html` 응답 확인. 필수 검사는 아니므로 병합 전에 이 작업도 통과했는지 직접 확인합니다(`gh pr checks`). |
+| Lint · Typecheck · Test · Storybook test · Build · E2E | `.nvmrc`의 Node 22와 `packageManager`의 pnpm으로 `pnpm check`를 실행합니다(lint → 서식 → 타입 → 커버리지 → 스토리 테스트 → 빌드 → 번들 크기 → E2E → 시각 회귀 → Lighthouse). 커버리지 표와 Lighthouse 점수 표는 실행 요약에 남고, 빌드는 한 번만 해 뒤 검사가 재사용합니다. 실패하면 보고서·스크린샷·커버리지·Lighthouse 결과를 3일 보관합니다. main 보호의 필수 검사입니다. |
+| Docker image (production) | 운영용 Dockerfile로 이미지를 빌드하고, 컨테이너를 실행해 3000번 포트의 앱과 `/storybook/index.html` 응답 확인. main 보호의 필수 검사입니다. |
 
 시간 줄이기: pnpm 저장소·Playwright 브라우저·Next.js·Storybook 빌드 캐시, E2E 워커 4개, 같은 브랜치의 이전 실행 취소(concurrency), 시각 회귀용 Docker 이미지는 검사와 동시에 미리 받기.
 
