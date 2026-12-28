@@ -54,10 +54,10 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/eslintrc": "^3.3.7",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.17.0",
     "@next/bundle-analyzer": "15.5.29",
-    "@opennextjs/cloudflare": "^1.20.20",
-    "@playwright/test": "1.65.2",
+    "@opennextjs/cloudflare": "^1.21.0",
+    "@playwright/test": "1.66.0",
     "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.10",
@@ -84,8 +84,8 @@
     "husky": "^9.1.7",
     "jsdom": "^27.4.0",
     "lint-staged": "^16.4.0",
-    "playwright": "1.65.2",
-    "postcss": "^8.5.34",
+    "playwright": "1.66.0",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.2",
     "remark-gfm": "4.0.1",
     "size-limit": "^14.3.0",
@@ -97,7 +97,7 @@
     "vite": "^6.4.6",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.12",
-    "wrangler": "4.171.1"
+    "wrangler": "4.173.1"
   },
   "engines": {
     "pnpm": "12.21.0"
