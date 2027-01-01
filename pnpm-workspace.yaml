@@ -7,7 +7,7 @@ overrides:
   "@humanfs/node@0": "^0.16.8"
   "brace-expansion@1": "^1.1.21"
   "flatted@3": "^3.4.4"
-  "glob@10": "^10.5.0"
+  "glob@10": "^15.0.14"
   "minimatch@3": "^3.1.5"
   "minimatch@>=7 <11.0.25": "^11.0.25"
   "picomatch@2": "^2.3.2"
@@ -17,10 +17,10 @@ overrides:
   # ESLint 등 개발 도구가 쓰는 cross-spawn 7.0.x의 명령·인자 주입(Windows, critical·high, 7.1.0에서 고침)
   "cross-spawn@<7.1.0": "^7.1.0"
   # Storybook(vite-plugin-react-docgen-typescript)이 쓰는 glob 13.x의 ignore 패턴 braceExpandMax 누락(moderate).
-  # 13.x에는 고친 판이 없어 14.0.9 이상으로 올림(개발 도구에서만 쓰임)
-  "glob@>=13.0.5 <14.0.9": "^14.0.9"
-  # Storybook 등이 쓰는 ws 8.x의 pong 응답 메모리 고갈 DoS(GHSA-37g9-w4hg-h9qr, high, 8.23.0에서 고침)
-  "ws@>=8.0.0 <8.23.0": "^8.23.0"
+  # 13.x·14.x에는 고친 판이 없어 15.0.14 이상으로 올림(개발 도구에서만 쓰임)
+  "glob@>=13.0.5 <15.0.14": "^15.0.14"
+  # Storybook 등이 쓰는 ws 8.x의 pong 응답 메모리 고갈 DoS(GHSA-37g9-w4hg-h9qr, high, 8.23.4에서 모두 고침)
+  "ws@>=8.0.0 <8.23.4": "^8.23.4"
   # terser 5.0~5.51.2: 입력 소스맵의 sourcesContent가 결과에 새어 나감(5.51.3에서 고침, 2026-12-05 경고)
   "terser@>=5 <5.51.3": ^5.51.3
 # 설치 스크립트를 실행해도 되는 의존성(pnpm 10부터 기본 차단)
